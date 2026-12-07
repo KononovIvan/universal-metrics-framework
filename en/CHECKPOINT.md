@@ -1,3 +1,7 @@
+# Site publication checkpoint — 2026-12-08
+
+User requested English-only GitHub Pages publication. Configuration, allowlisted public projection, strict MkDocs build, plain-text LLM entry, and deployment workflow added at repository root. Both language trees remain intact; only English operational documents are selected. The site build/deploy must be checked via Actions; owner may need to enable Settings → Pages → GitHub Actions and run workflow. See ../PUBLISHING.md. No analytics evaluation or source expansion initiated.
+
 # Active checkpoint — 2026-12-08
 
 ## Completed integration: 0.2-integrated candidate

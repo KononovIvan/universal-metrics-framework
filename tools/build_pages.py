@@ -1,0 +1,155 @@
+"""Create a public English-only projection; en/ remains the source of truth."""
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
+import shutil
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "en"
+DOCS = ROOT / ".pages-docs"
+SITE = ROOT / "site"
+BASE = "https://kononovivan.github.io/universal-metrics-framework/"
+PAGES = {
+    "START_HERE.md": "Start here",
+    "routing/ROUTING.md": "Method routing and composition",
+    "generation/PROTOCOL.md": "Generation protocol",
+    "data-availability/POLICY.md": "Data availability",
+    "frameworks/METRIC_DESIGN.md": "Metric design",
+    "frameworks/INDEX.md": "Framework registry",
+    "core/ONTOLOGY.md": "Ontology",
+    "metric-patterns/PATTERNS.md": "Metric patterns",
+    "metric-catalog/DOMAINS.md": "Metric domains",
+    "interpretation/GUIDE.md": "Interpretation and diagnostics",
+    "dashboard-design/METHODS.md": "Dashboard methods",
+    "dashboard-design/RUBRIC.md": "Dashboard acceptance",
+    "validation/RUBRIC.md": "Metric-map acceptance",
+    "examples/B2B_EDTECH.md": "Worked B2B EdTech example",
+}
+SCHEMA = "schemas/metric.schema.json"
+PUBLIC = set(PAGES) | {SCHEMA, "index.md"}
+LINK = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
+
+def write(root, name, content):
+    path = root / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+def plain_name(path):
+    return str(PurePosixPath(path).with_suffix(".txt")) if path.endswith(".md") else path
+
+def public_content(name):
+    content = (SOURCE / name).read_text(encoding="utf-8")
+    # Remove maintainer-only navigation from public views, not source files.
+    if name == "START_HERE.md":
+        content = content.split("\n## Evaluation or repository maintenance", 1)[0]
+        content += (
+            "\n\n## Supporting reference modules\n\n"
+            "- [Metric patterns](metric-patterns/PATTERNS.md)\n"
+            "- [Metric domains](metric-catalog/DOMAINS.md)\n"
+            "- [Metric schema](schemas/metric.schema.json)\n"
+            "- [Interpretation](interpretation/GUIDE.md)\n"
+            "- [Worked example](examples/B2B_EDTECH.md)\n"
+        )
+    elif name == "validation/RUBRIC.md":
+        content = content.replace(
+            "The evaluation protocol remains under discussion in [DISCUSSION.md](../DISCUSSION.md). ",
+            "The evaluation protocol remains under discussion. ",
+        )
+    elif name == "dashboard-design/RUBRIC.md":
+        content = content.replace(
+            "See [DISCUSSION.md](../DISCUSSION.md) for evaluation proposals; do not start an experiment by ordinary use.",
+            "Do not start an experiment by ordinary use.",
+        )
+    elif name == "frameworks/METRIC_DESIGN.md":
+        content = content.replace(", ../research/CHECKPOINT.md", "")
+        content = content.replace("Use schemas/metric.schema.json as a documentation scaffold.",
+                                  "Use [the metric schema](../schemas/metric.schema.json) as a documentation scaffold.")
+        content = content.replace("Related modules: ../dashboard-design/METHODS.md, ../dashboard-design/RUBRIC.md.",
+                                  "Related modules: [dashboard methods](../dashboard-design/METHODS.md), [dashboard acceptance](../dashboard-design/RUBRIC.md).")
+    elif name == "dashboard-design/METHODS.md":
+        content = content.replace("See ../frameworks/METRIC_DESIGN.md.",
+                                  "See [Metric Design](../frameworks/METRIC_DESIGN.md).")
+    return content.rstrip() + "\n"
+
+def rewrite(name, content, plain=False):
+    def replace(match):
+        label, href = match.groups()
+        if href.startswith(("#", "http://", "https://", "mailto:")):
+            return match.group(0)
+        target, sep, anchor = href.partition("#")
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), target))
+        if resolved not in PUBLIC:
+            raise ValueError(f"Public link outside allowlist or missing: {name}: {href}")
+        if plain:
+            # Text files have no HTML heading IDs. Link to the complete source.
+            return f"[{label}]({BASE}markdown/{plain_name(resolved)})"
+        return match.group(0)
+    return LINK.sub(replace, content)
+
+def prepare():
+    if DOCS.exists():
+        shutil.rmtree(DOCS)
+    DOCS.mkdir()
+    for name in PAGES:
+        write(DOCS, name, rewrite(name, public_content(name)))
+    dest = DOCS / SCHEMA
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SOURCE / SCHEMA, dest)
+    index = (
+        "# Universal Business Metrics Framework\n\n"
+        "UBMF is a methodology and routing guide for analytical agents. "
+        "It translates customer tasks and available data into metric maps, definitions, "
+        "diagnostic relationships and, when requested, dashboards.\n\n"
+        "**Status:** candidate 0.2-integrated; trial use, not a validated universal system.\n\n"
+        "## Begin\n\n"
+        "- [Start here](START_HERE.md) — operating instructions for an analytical task.\n"
+        "- [Method routing](routing/ROUTING.md) — select and combine approaches.\n"
+        "- [Framework registry](frameworks/INDEX.md) — methodological references.\n"
+        "- [LLM entry point](" + BASE + "llms.txt) — direct plain-text documents with absolute links.\n\n"
+        "Use the current customer's task to determine scope. Do not infer available data "
+        "or guarantee results from the guide alone.\n"
+    )
+    write(DOCS, "index.md", rewrite("index.md", index))
+    print(f"Prepared {len(PAGES)} methodology pages, home and schema from en/.")
+
+def export():
+    if not (SITE / "index.html").is_file():
+        raise RuntimeError("Run mkdocs build --strict first.")
+    links = []
+    for name, title in PAGES.items():
+        # Use the same public projection as HTML, preserving Markdown syntax.
+        text = (DOCS / name).read_text(encoding="utf-8")
+        target = plain_name(name)
+        write(SITE / "markdown", target, rewrite(name, text, plain=True))
+        links.append(f"- [{title}]({BASE}markdown/{target})")
+        html = SITE / name.removesuffix(".md") / "index.html"
+        if not html.is_file():
+            raise RuntimeError(f"Missing rendered page: {html}")
+    schema_dest = SITE / "markdown" / SCHEMA
+    schema_dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(DOCS / SCHEMA, schema_dest)
+    llms = (
+        "# Universal Business Metrics Framework (UBMF)\n\n"
+        "> English analytical-agent guidance. Candidate version; not universally validated.\n\n"
+        "Read Start here first. Follow the current task, the routing and data constraints. "
+        "Read only applicable methodology modules, then validate the result. "
+        "A dashboard is optional unless requested. These are plain-text Markdown representations "
+        "with direct absolute links. Do not invent data.\n\n"
+        "## Documents\n\n" + "\n".join(links) + "\n"
+        + f"- [Metric JSON schema]({BASE}markdown/{SCHEMA})\n"
+    )
+    write(SITE, "llms.txt", llms)
+    write(SITE, ".nojekyll", "")
+    for path in SITE.rglob("*"):
+        if path.is_file() and any(part.lower() in {"ru", "research", "discussion.md", "discussion.txt", "checkpoint.md", "checkpoint.txt", "maintaining.md", "maintaining.txt"} for part in path.relative_to(SITE).parts):
+            raise RuntimeError(f"Unexpected private-scope path: {path}")
+    print("Validated rendered page paths; exported plain-text entry and documents.")
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["prepare"]:
+        prepare()
+    elif sys.argv[1:] == ["export"]:
+        export()
+    else:
+        raise SystemExit("Usage: python tools/build_pages.py prepare|export")
