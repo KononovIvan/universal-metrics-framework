@@ -10,3 +10,5 @@ Source: https://github.com/microsoft/ESS ; MIT License (Stephanie Downey). Five 
 - SampleData/agent-registry.csv: d33e9b54cd52b7ba2e858c30d228a75bb6268901
 - SampleData/feedback-events.csv: 8c165221bda82e3dd9cb3a877b9f56f2cc7f7e5c
 - LICENSE: ea6922f4a07e760918c06ea4127e4babb9cb2870
+## Проверка авторских данных и HTML
+Исходные ConversationTranscripts.csv и OrgData.csv прочитаны и разобраны CSV/JSON парсером: 168 строк, 0 ошибок, 25 distinct UPN, 24 с 2+ sessions (96%), 109 resolved (64.9%), 30 abandoned, 21 escalated, 8 unknown. 5 недель (30,40,40,30,28 sessions; 18,22,19,13,17 users) и разрезы по отделам/странам совпадают с оригинальными экранами. 25 org rows не доказательство полного headcount. Сохранены sample-aggregates.json и adoption-reconstruction.html — частичная статическая реконструкция (не галерея), на исходных авторских данных, DAU/feedback и фильтры не реализованы, браузерный рендер и точный DAX не проверены. Не считать полным воспроизведением.
