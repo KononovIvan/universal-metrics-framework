@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UBMF metric contract v0.1",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "question",
+    "definition",
+    "formula",
+    "entity",
+    "grain",
+    "unit",
+    "window",
+    "aggregation",
+    "role",
+    "data_status",
+    "required_data",
+    "interpretation",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "string"
+    },
+    "formula": {
+      "type": "string"
+    },
+    "entity": {
+      "type": "string"
+    },
+    "grain": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "window": {
+      "type": "string"
+    },
+    "population": {
+      "type": "string"
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aggregation": {
+      "type": "string"
+    },
+    "role": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "data_status": {
+      "enum": [
+        "confirmed",
+        "probable",
+        "clarify",
+        "unknown",
+        "absent",
+        "invalid"
+      ]
+    },
+    "required_data": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "required": [
+        "meaning",
+        "limitations",
+        "diagnostics"
+      ],
+      "properties": {
+        "meaning": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner": {
+      "type": "string"
+    },
+    "guardrails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

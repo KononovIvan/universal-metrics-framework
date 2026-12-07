@@ -1,0 +1,7 @@
+# Quality criteria and tests
+Blocking errors: invented data in STRICT, incorrect formulas/grain, calculation cycles, double counting, false causality, invented sources, contradictory definitions, failure to distinguish a concept from calculation readiness.
+Assess coverage of questions, relevance, correctness, consistency, non-redundancy, feasibility, diagnostic depth, interpretability, traceability and adaptability. For each dimension: 0 absent, 1 partial, 2 complete and verified; do not represent self-review as independent expert assessment.
+Tests: B2B SaaS, e-commerce, marketplace, EdTech, media, project services, AI usage-based, manufacturing, delivery. For each, test OPEN/STRICT/AUDIT, a reference list of required questions and adversarial cases (zero denominator, immature cohorts, multiple currencies, join duplicates, changed events, partial refunds, heterogeneous mix). Validate formula identities using synthetic data; compare against independent expert metric maps; maintain an error log. Status: tests not yet performed.
+
+## Additional checks
+For metric maps use frameworks/METRIC_DESIGN.md: question/decision, signal validity, denominator, comparability, coverage, gaming risks, and no substitution of economic impact for usage. For a dashboard apply dashboard-design/RUBRIC.md separately (it does not replace this validation). Maintain separate statuses for the metric map and report; do not compensate for metric errors with visual quality.
