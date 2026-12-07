@@ -1,7 +1,0 @@
-period,metric,value,unit,provenance
-T1,"Активные за 28 дней",1700,"users",synthetic
-T2,"Активные за 28 дней",1800,"users",synthetic
-T3,"Активные за 28 дней",1940,"users",synthetic
-T4,"Активные за 28 дней",2050,"users",synthetic
-T5,"Активные за 28 дней",2180,"users",synthetic
-T6,"Активные за 28 дней",2267,"users",synthetic
