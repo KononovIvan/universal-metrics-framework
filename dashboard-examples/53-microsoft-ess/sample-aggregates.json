@@ -1,0 +1,111 @@
+{
+  "source": "Original Microsoft ESS SampleData, not necessarily the screenshot dataset",
+  "rows": 168,
+  "invalid": 0,
+  "uniqueUsers": 25,
+  "orgRows": 25,
+  "repeatUsers": 24,
+  "repeatRate": 0.96,
+  "first": "2026-07-01",
+  "last": "2026-07-31",
+  "sessions": 168,
+  "outcomes": [
+    [
+      "Resolved",
+      109
+    ],
+    [
+      "Abandoned",
+      30
+    ],
+    [
+      "Escalated",
+      21
+    ],
+    [
+      "Unknown",
+      8
+    ]
+  ],
+  "departments": [
+    [
+      "IT",
+      35
+    ],
+    [
+      "Marketing",
+      33
+    ],
+    [
+      "Finance",
+      33
+    ],
+    [
+      "Operations",
+      31
+    ],
+    [
+      "Sales",
+      24
+    ],
+    [
+      "Human Resources",
+      12
+    ]
+  ],
+  "countries": [
+    [
+      "Germany",
+      35
+    ],
+    [
+      "Australia",
+      33
+    ],
+    [
+      "USA",
+      33
+    ],
+    [
+      "Canada",
+      31
+    ],
+    [
+      "India",
+      24
+    ],
+    [
+      "United Kingdom",
+      12
+    ]
+  ],
+  "weeks": [
+    {
+      "week": "2026-06-28",
+      "sessions": 30,
+      "users": 18
+    },
+    {
+      "week": "2026-07-05",
+      "sessions": 40,
+      "users": 22
+    },
+    {
+      "week": "2026-07-12",
+      "sessions": 40,
+      "users": 19
+    },
+    {
+      "week": "2026-07-19",
+      "sessions": 30,
+      "users": 13
+    },
+    {
+      "week": "2026-07-26",
+      "sessions": 28,
+      "users": 17
+    }
+  ],
+  "daysWithActivity": 31,
+  "unmappedUsers": 0
+}
