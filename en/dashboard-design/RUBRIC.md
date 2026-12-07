@@ -1,6 +1,6 @@
 # Dashboard acceptance and evidence
 
-Candidate version 0.3-design-routing, 2026-12-08. UBMF synthesis based on [METHODS.md](METHODS.md) and [Metric Design](../frameworks/METRIC_DESIGN.md). Practical acceptance, not a published standard. Requirement-level evidence replaces weighted scores.
+Candidate version 0.4-dashboard-methods, 2026-12-08. UBMF synthesis based on [METHODS.md](METHODS.md) and [Metric Design](../frameworks/METRIC_DESIGN.md). Practical acceptance, not a published standard. Requirement-level evidence replaces weighted scores.
 
 ## 1. Applicability
 
@@ -38,6 +38,10 @@ Freeze applicable checks and alternatives before comparative assessment; record 
 | D9 | Economy | Irrelevant additions, duplication and unnecessary interactions do not obstruct decisions. |
 
 Visual preference is separate. Record formula/data defects against [metric-map acceptance](../validation/RUBRIC.md) too.
+
+## 2a. Design-route evidence
+
+Use [Dashboard Routing](ROUTING.md), [Visual Selection](VISUAL_SELECTION.md) and [Composition](COMPOSITION.md). Inspect a trace from each mandatory question to its visual(s) or explicitly permitted gap, and from each substantive visual to its question or supporting purpose. Check selected chart against operation/data and material alternatives; verify placement, adjacency, prominence and reading order against the section purpose. For each required diagnostic path or interaction inspect the next question, scope, recalculation and recovery. Mark missing trace or unsupported required design decisions separately from arithmetic defects. A visual with no question/supporting purpose fails D9 if it obstructs the task; an inaccessible mandatory answer fails D1/D5. If a required choice cannot be inspected, mark it unverified, not pass. Keep review proportional to the deliverable; do not force all patterns, interactions or a fixed number of charts.
 
 ## 3. Task-based inspection
 

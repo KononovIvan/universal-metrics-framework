@@ -63,6 +63,9 @@ nav:
       - Metric domains: metric-catalog/DOMAINS.md
       - Interpretation: interpretation/GUIDE.md
   - Dashboards:
+      - Dashboard routing: dashboard-design/ROUTING.md
+      - Visual selection: dashboard-design/VISUAL_SELECTION.md
+      - Composition and interaction: dashboard-design/COMPOSITION.md
       - Design methods: dashboard-design/METHODS.md
       - Dashboard acceptance: dashboard-design/RUBRIC.md
   - Validation:

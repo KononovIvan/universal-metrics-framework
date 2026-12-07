@@ -1,6 +1,6 @@
 # Method selection and composition
 
-**Candidate version: 0.3-design-routing — 2026-12-08. Original UBMF synthesis.**
+**Candidate version: 0.4-dashboard-methods — 2026-12-08. Original UBMF synthesis.**
 
 This is a decision procedure for the bounded pilot, not a validated universal classifier. Several method combinations may be valid. Judge the resulting definitions and coverage of the current task.
 
@@ -21,7 +21,7 @@ Before selecting methodologies, identify metric-map scope, data mode and dashboa
 | Actual performance report, working dashboard on supplied data, operational monitoring | OPERATIONAL; STRICT for actual data | Implementable map, verified values, truthful no-data states and separate gaps. |
 | Both future design and current reporting | BOTH; OPEN target and STRICT operational branches | Clearly separate views/artifacts, linked compatible definitions and separate verdicts. |
 
-"Design a dashboard" may be ambiguous: infer from intended use (design review vs actual decisions), not the file extension or existence of JSON. Clarify material ambiguity; if unable, state the assumption and avoid unsupported actual claims. Explicitly constrained TARGET may use STRICT metric scope and synthetic demonstration values for permitted metrics. Do not apply OPERATIONAL rules to TARGET just because data are missing. Never mix demo and actual values in a factual total or claim. Follow the corresponding [design branch](../dashboard-design/METHODS.md) and [acceptance](../dashboard-design/RUBRIC.md).
+"Design a dashboard" may be ambiguous: infer from intended use (design review vs actual decisions), not the file extension or existence of JSON. Clarify material ambiguity; if unable, state the assumption and avoid unsupported actual claims. Explicitly constrained TARGET may use STRICT metric scope and synthetic demonstration values for permitted metrics. Do not apply OPERATIONAL rules to TARGET just because data are missing. Never mix demo and actual values in a factual total or claim. Follow [Dashboard Routing](../dashboard-design/ROUTING.md), the corresponding [design branch](../dashboard-design/METHODS.md) and [acceptance](../dashboard-design/RUBRIC.md).
 
 ## 2. Select a small relevant set
 
@@ -35,7 +35,7 @@ Before selecting methodologies, identify metric-map scope, data mode and dashboa
 | Assess strategic or stakeholder coverage | BSC, Prism or logic-model perspectives as selective question generators. | Add a perspective only if it reveals a required question or material gap. Its presence does not establish a causal relationship or require a new KPI. |
 | Estimate business impact | Explicit effect/estimand and counterfactual evaluation design; uncertainty and assumptions. | Activity, satisfaction and before/after differences alone do not identify impact. If identification evidence is missing, provide supported monitoring measures plus the required evaluation/data gap. |
 | Audit an existing metric system | Apply AUDIT independently of data mode; compare definitions and question coverage. | Retain useful existing definitions. Merge only substantive equivalents; document conflicts, changed versions and migration consequences. |
-| Design a requested dashboard | Analytical task → encoding and interaction, using [Dashboard Methods](../dashboard-design/METHODS.md). | Establish metric semantics first. Choose monitoring/analysis/reporting structure from the brief. A narrow exact-value task may use a table; diagnostic navigation is required only where the task needs it. |
+| Design a requested dashboard | Analytical task → encoding and interaction, using [Dashboard Routing](../dashboard-design/ROUTING.md) and its applicable source methods. | Establish metric semantics first. Choose monitoring/analysis/reporting structure from the brief. A narrow exact-value task may use a table; diagnostic navigation is required only where the task needs it. |
 
 Use [the registry](../frameworks/INDEX.md) to examine relevant candidates and their source limitations. Explain inclusion and material exclusion for this shortlist, not all registry entries. Branded method names are optional if the analytical procedure and its basis are clear.
 

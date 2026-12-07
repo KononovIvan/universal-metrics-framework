@@ -1,6 +1,6 @@
 # Generation protocol
 
-**Candidate version: 0.3-design-routing — 2026-12-08.**
+**Candidate version: 0.4-dashboard-methods — 2026-12-08.**
 
 Inputs: business description, decisions/questions, existing metrics, available data, OPEN or STRICT data mode, independent AUDIT switch, requested output and constraints.
 
@@ -33,7 +33,7 @@ For each question that is actually required, provide a supported measure or a ju
 
 ## Optional dashboard branch
 
-Only on request, continue from the reviewed metric definitions to [Dashboard Methods](../dashboard-design/METHODS.md) and [Dashboard Acceptance](../dashboard-design/RUBRIC.md). Choose layout, comparisons and interactions from the current task. For TARGET render populated representative visuals and demo interactions from target definitions; for OPERATIONAL reconcile actual values and truthful missing-data states with the implementable map. For BOTH separate artifacts/views and verdicts. Apply branch-specific dashboard acceptance separately from map acceptance.
+Only on request, continue from the reviewed metric definitions to [Dashboard Methods](../dashboard-design/METHODS.md) and [Dashboard Acceptance](../dashboard-design/RUBRIC.md). Execute the eight-stage [Dashboard Routing](../dashboard-design/ROUTING.md) procedure; preserve question-to-visual trace and design decisions, then verify the rendered result. For TARGET render populated representative visuals and demo interactions from target definitions; for OPERATIONAL reconcile actual values and truthful missing-data states with the implementable map. For BOTH separate artifacts/views and verdicts. Apply branch-specific dashboard acceptance separately from map acceptance.
 
 An incomplete or erroneous map can be developed further, but do not present its dashboard as verified merely because the HTML renders.
 

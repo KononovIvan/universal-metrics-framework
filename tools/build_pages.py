@@ -21,6 +21,9 @@ PAGES = {
     "metric-patterns/PATTERNS.md": "Metric patterns",
     "metric-catalog/DOMAINS.md": "Metric domains",
     "interpretation/GUIDE.md": "Interpretation and diagnostics",
+    "dashboard-design/ROUTING.md": "Dashboard routing and generation",
+    "dashboard-design/VISUAL_SELECTION.md": "Visual selection",
+    "dashboard-design/COMPOSITION.md": "Dashboard composition and interaction",
     "dashboard-design/METHODS.md": "Dashboard methods",
     "dashboard-design/RUBRIC.md": "Dashboard acceptance",
     "validation/RUBRIC.md": "Metric-map acceptance",
@@ -101,7 +104,7 @@ def prepare():
         "UBMF is a methodology and routing guide for analytical agents. "
         "It translates customer tasks and available data into metric maps, definitions, "
         "diagnostic relationships and, when requested, dashboards.\n\n"
-        "**Status:** candidate 0.3-design-routing; trial use, not a validated universal system.\n\n"
+        "**Status:** candidate 0.4-dashboard-methods; trial use, not a validated universal system.\n\n"
         "## Begin\n\n"
         "- [Start here](START_HERE.md) — operating instructions for an analytical task.\n"
         "- [Method routing](routing/ROUTING.md) — select and combine approaches.\n"
@@ -134,7 +137,7 @@ def export():
         "> English analytical-agent guidance. Candidate version; not universally validated.\n\n"
         "Read Start here first. Follow the current task, the routing and data constraints. "
         "Read only applicable methodology modules, then validate the result. "
-        "A dashboard is optional unless requested. These are plain-text Markdown representations "
+        "A dashboard is optional unless requested; for dashboards follow Dashboard Routing. These are plain-text Markdown representations "
         "with direct absolute links. Never invent factual data. TARGET prototypes use clearly labeled, coherent synthetic demonstrations when needed, unless prohibited; OPERATIONAL views use verified actual values only.\n\n"
         "## Documents\n\n" + "\n".join(links) + "\n"
         + f"- [Metric JSON schema]({BASE}markdown/{SCHEMA})\n"
