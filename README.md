@@ -18,3 +18,10 @@
 - [Аудит полноты](research/COVERAGE_AUDIT.md)
 
 Статус: начальная версия 0.1; аудит источников и эталонное тестирование должны отличаться от концептуального проектирования. Не считать перечень исчерпывающим без проверки.
+
+## Дополнительные методологические модули
+- [Metric Design — выбор метрик](frameworks/METRIC_DESIGN.md)
+- [Dashboard Design — методологии](dashboard-design/METHODS.md)
+- [Dashboard Design — аудит качества](dashboard-design/RUBRIC.md)
+- [Чекпоинт методологического исследования](research/CHECKPOINT.md)
+- [Исследование эталонных дашбордов](dashboard-examples/BRIEF.md) и [его чекпоинт](dashboard-examples/CHECKPOINT.md)
