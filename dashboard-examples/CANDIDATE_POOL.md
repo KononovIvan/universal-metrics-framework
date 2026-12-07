@@ -23,3 +23,29 @@
 
 ## Текущий этап
 Новые источники найдены запросами по DAP, usage/retention, профессиональным наградам, открытой продуктовой аналитике. 31 запись включая прежние и leads (не 31 проверенный dashboard). 09,11,16,17 визуально проверены в текущей итерации; архив 17 сохранён. Остальные новые источники — предварительный скрининг; 0/10 финально приняты. Следующий шаг: расширить пул, отдельно проверить 21/22/18/19/20/23/29, сделать comparative shortlist, потом полные снимки/данные/HTML для победителей. Не тратить время на реплики до отбора.
+
+## Итерация 04: расширение пула (2026-12-07)
+Новые 32–52, отдельные отчёты или направления, не обязательно полный dashboard. Поиск независимыми запросами employee software adoption, product retention, public dashboards, open-source, feature adoption, corporate collaboration. Дубликаты платформы допустимы только для разных отчётов; 52 записи — не 52 прошедших скрининг.
+32. [Mixpanel Company KPIs](https://mixpanel.com/template-gallery/company-kpis) — engagement/activation/retention/growth; верх снимка просмотрен, [public board](https://mixpanel.com/public/QLBHa24vdYuK2MJLiNUA1S) без JS не рендерится. Перспективный.
+33. [Mixpanel Feature Launch](https://mixpanel.com/template-gallery/feature-launch) — rollout функции, repeat use; верх снимка просмотрен, [public board](https://mixpanel.com/public/5dbqyToAtFMaDJVJNzUeuG) без JS не рендерится. Перспективный.
+34. [PostHog Product Analytics](https://posthog.com/templates/product-analytics) — active users, retention, growth accounting; опубликованный thumbnail — коллаж 2 карточек, не полный оригинал. 
+35. [PostHog User Retention](https://posthog.com/templates/retention-dashboard) — специализированный шаблон удержания; не полноценный adoption dashboard.
+36. [PostHog Product Health](https://posthog.com/templates/product-health-metrics) — проверить точный URL и содержание; lead из каталога.
+37. [Pug dashboard](https://github.com/pug-sh/pug) — OSS, demo pet shop, seeded events, проверить оригинал и лицензию.
+38. [Hymetry](https://github.com/Hymetry/Hymetry) — B2B account/user adoption, synthetic demo, AGPL; перспективный для организационного разреза.
+39. [Falorb](https://falorb.com/) — web/product analytics, обзор/retention, проверить полноценный оригинал; преимущественно web analytics.
+40. [Supermetry](https://github.com/velixio/supermetry) — web traffic/retention, OSS, ниже предметное соответствие.
+41. [Pulse](https://zerosoft.ai/en/products/pulse) — отдельные charts, не установлен полный dashboard.
+42. [InsightFlow](https://github.com/isidhartha/insightflow-ai) — OSS demo, funnels/retention; смешанный marketing/usage.
+43. [Pendo App Health](https://support.pendo.io/hc/en-us/articles/47667283513371-Measure-app-health) — портфель приложений, adoption, engagement, retention; проверить оригинал.
+44. [Salesforce User Behavior & Adoption](https://help.salesforce.com/s/articleView?id=xcloud.real_time_em_elo_user_behavior_adoption_dashboards.htm&language=en_US&type=5) — внутреннее приложение, app/object engagement, paths; проверить оригинал.
+45. [Salesforce Lightning Usage App](https://help.salesforce.com/s/articleView?id=lex_lightning_usage_app.htm&language=en_US&type=5) — корпоративные DAU, страницы, лицензии; проверить оригинал.
+46. [Salesforce Chatter Adoption by Department](https://help.salesforce.com/s/articleView?id=sf.collab_chatter_reporting.htm&language=en_US&type=5) — близкий аналог Slack; проверить полный original.
+47. [GitHub native Copilot Usage Metrics](https://docs.github.com/en/copilot/how-tos/administer-copilot/view-usage-and-adoption) — отличается от 09/17; tenant UI закрыт, поиск публичного снимка.
+48. [Salesforce Agentforce Adoption](https://help.salesforce.com/s/articleView?id=ai.copilot_reports_dashboards.htm&language=en_US) — enabled/active and sessions; устаревшая версия, проверить scope.
+49. [Tableau User Engagement Dashboard](https://public.tableau.com/app/profile/yaryna.rudyk/viz/UserEngagementDashboard_17653158156900/Dashboard1) — когортное удержание, паттерны активности, public workbook; визуально не проверено.
+50. [Wikimedia Search User Engagement](https://www.mediawiki.org/wiki/Product_Analytics/Data_products) — production report listed, доступ не установлен.
+51. [Mixpanel Activation Exploration](https://mixpanel.com/blog/analytics-uses-business-data-warehouse/) — описание реального рабочего процесса Mixpanel, но пример картинки не реальные данные; signup-to-paid, ниже приоритет.
+52. [Product analytics dashboard portfolio](https://github.com/ChinweA/ai-product-analytics-dashboard) — revenue в KPI, live demo не опубликовано; отложить.
+
+Перепроверены 21: longlist и Tableau public URL подтверждены, JS не рендерится; 22: издатель прямо называет retention dashboard реальным, требуется просмотр изображения; 12: подтверждены полный оригинальный illustrative layout и SQL; 02: актуальная документация подтверждает 3 страницы и настраиваемые activity windows, demo iframe; 01: актуальная Viva документация показывает значительно более богатую модель adoption (frequency/consistency, usage levels, comparison), не ограничиваться старым PDF.
