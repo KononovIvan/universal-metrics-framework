@@ -1,0 +1,7 @@
+period,metric,value,unit,provenance
+T1,"Active developers",270,"users",synthetic
+T2,"Active developers",310,"users",synthetic
+T3,"Active developers",365,"users",synthetic
+T4,"Active developers",400,"users",synthetic
+T5,"Active developers",450,"users",synthetic
+T6,"Active developers",480,"users",synthetic

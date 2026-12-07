@@ -1,0 +1,7 @@
+period,metric,value,unit,provenance
+T1,"Active Gemini users",810,"users",synthetic
+T2,"Active Gemini users",970,"users",synthetic
+T3,"Active Gemini users",1150,"users",synthetic
+T4,"Active Gemini users",1380,"users",synthetic
+T5,"Active Gemini users",1550,"users",synthetic
+T6,"Active Gemini users",1740,"users",synthetic

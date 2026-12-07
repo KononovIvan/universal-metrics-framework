@@ -1,0 +1,7 @@
+period,metric,value,unit,provenance
+T1,"Interactions per week",3800,"events",synthetic
+T2,"Interactions per week",4200,"events",synthetic
+T3,"Interactions per week",4400,"events",synthetic
+T4,"Interactions per week",4800,"events",synthetic
+T5,"Interactions per week",5300,"events",synthetic
+T6,"Interactions per week",6100,"events",synthetic

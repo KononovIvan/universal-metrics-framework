@@ -1,0 +1,7 @@
+period,metric,value,unit,provenance
+T1,"P95 latency (seconds)",4.8,"s",synthetic
+T2,"P95 latency (seconds)",4.6,"s",synthetic
+T3,"P95 latency (seconds)",4.2,"s",synthetic
+T4,"P95 latency (seconds)",4.4,"s",synthetic
+T5,"P95 latency (seconds)",4,"s",synthetic
+T6,"P95 latency (seconds)",3.8,"s",synthetic

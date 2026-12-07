@@ -1,0 +1,7 @@
+period,metric,value,unit,provenance
+T1,"Assistant MAU",1180,"users",synthetic
+T2,"Assistant MAU",1320,"users",synthetic
+T3,"Assistant MAU",1490,"users",synthetic
+T4,"Assistant MAU",1580,"users",synthetic
+T5,"Assistant MAU",1720,"users",synthetic
+T6,"Assistant MAU",1850,"users",synthetic

@@ -1,0 +1,595 @@
+[
+  {
+    "id": "01-viva-adoption",
+    "name": "Microsoft Viva — Copilot Dashboard",
+    "type": "B",
+    "focus": "AI adoption • executive overview",
+    "url": "https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard",
+    "original": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/The-playbook-for-measuring-Microsoft-365-Copilot-implementation-with-Microsoft-Viva_121824.pdf#page=16",
+    "visual": "Playbook p.16, проверен визуально; два перекрывающихся скриншота, не full-page",
+    "size": "2 518 лицензий на опубликованном изображении; размер компании неизвестен",
+    "data": "Опубликованные KPI 2518/2267; статус исходных данных не раскрыт",
+    "kpis": [
+      [
+        "Licensed employees",
+        "2,518"
+      ],
+      [
+        "Active users, 28d",
+        "2,267"
+      ],
+      [
+        "Active / licensed",
+        "90.0%"
+      ]
+    ],
+    "sections": [
+      "Динамика active users и penetration",
+      "Сравнение команд и функций",
+      "Usage depth: novice / habitual / power",
+      "Приложения, сценарии, returning users"
+    ],
+    "strength": "Крупные показатели + последующее сравнение групп; выбор периода, benchmarks",
+    "limit": "Фрагменты версии 2024, актуальная документация менялась; нет полного снимка и сырых данных.",
+    "trend": "Активные за 28 дней",
+    "series": [
+      1700,
+      1800,
+      1940,
+      2050,
+      2180,
+      2267
+    ],
+    "unit": "users",
+    "groups": [
+      "Engineering",
+      "Sales",
+      "HR",
+      "Operations"
+    ],
+    "group": [
+      84,
+      75,
+      66,
+      58
+    ]
+  },
+  {
+    "id": "02-copilot-adoption",
+    "name": "Microsoft — Copilot Adoption Report",
+    "type": "A",
+    "focus": "AI adoption • Power BI",
+    "url": "https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/templates/microsoft-365-copilot-adoption",
+    "original": "https://msit.powerbi.com/view?r=eyJrIjoiMmVmOTk3ZTEtNDgzZS00NTI4LWEyZDQtZjYxY2NhNjY0ZjlmIiwidCI6IjcyZjk4OGJmLTg2ZjEtNDFhZi05MWFiLTJkN2NkMDExZGI0NyIsImMiOjV9",
+    "visual": "Официальный интерактивный sample; endpoint найден, визуальный браузерный рендер не проверен",
+    "size": "Не установлен",
+    "data": "Официальные sample data внутри demo; внешний датасет не получен",
+    "kpis": [
+      [
+        "Licensed",
+        "3,000"
+      ],
+      [
+        "Active, 28d",
+        "2,160"
+      ],
+      [
+        "Adoption",
+        "72%"
+      ],
+      [
+        "Power users",
+        "540"
+      ]
+    ],
+    "sections": [
+      "Overview adoption trend",
+      "Adoption by department",
+      "Adoption by app and feature",
+      "Power users and usage consistency"
+    ],
+    "strength": "Overview → cross-highlight → Power users; настраиваемая дефиниция активности",
+    "limit": "Веб-демо требует JS; снимки страниц пока не получены.",
+    "trend": "Active / licensed (%)",
+    "series": [
+      46,
+      51,
+      57,
+      62,
+      67,
+      72
+    ],
+    "unit": "%",
+    "groups": [
+      "Engineering",
+      "Product",
+      "Sales",
+      "HR"
+    ],
+    "group": [
+      83,
+      76,
+      69,
+      55
+    ]
+  },
+  {
+    "id": "03-copilot-impact",
+    "name": "Microsoft — Copilot Impact Report",
+    "type": "A",
+    "focus": "AI impact • Power BI",
+    "url": "https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/templates/microsoft-365-copilot-impact",
+    "original": "https://msit.powerbi.com/view?r=eyJrIjoiZjYyMzlhZGItZWIyMC00NzRlLThlYjMtMTgwN2E5NjU3ZWE1IiwidCI6IjcyZjk4OGJmLTg2ZjEtNDFhZi05MWFiLTJkN2NkMDExZGI0NyIsImMiOjV9",
+    "visual": "Официальный sample report, endpoint найден; визуальный рендер не проверен",
+    "size": "Не установлен",
+    "data": "Sample data в официальном demo; сырые данные не получены",
+    "kpis": [
+      [
+        "Active users",
+        "2,160"
+      ],
+      [
+        "Copilot actions",
+        "84,500"
+      ],
+      [
+        "Assisted hours (estimate)",
+        "7,800"
+      ]
+    ],
+    "sections": [
+      "Impact summary",
+      "Meetings / chat / email / documents",
+      "Before vs after",
+      "Copilot vs non-Copilot users"
+    ],
+    "strength": "Обзор → тематические dive-deeper pages; совместное чтение adoption и outcomes",
+    "limit": "Assisted hours — модельная оценка, сравнение групп не устанавливает причинный эффект.",
+    "trend": "Copilot actions per week",
+    "series": [
+      10500,
+      12000,
+      13200,
+      14900,
+      16100,
+      17800
+    ],
+    "unit": "actions",
+    "groups": [
+      "Meetings",
+      "Email",
+      "Documents",
+      "Chat"
+    ],
+    "group": [
+      34,
+      28,
+      22,
+      16
+    ]
+  },
+  {
+    "id": "04-moveworks",
+    "name": "Moveworks — AI Assistant Insights",
+    "type": "B",
+    "focus": "AI assistant • Slack / Teams / web • operations",
+    "url": "https://docs.moveworks.com/ai-assistant/analytics",
+    "original": "https://docs.moveworks.com/ai-assistant/ai-assistant-web-surfaces/assistant-on-web-overview/web-assistant-analytics",
+    "images": [
+      "https://files.readme.io/a99454b096851953f19ef8840de670757e4bff7d618f96f88956484b776e5db3-image.png",
+      "https://files.readme.io/ca9e52cea65de25328db0d6e5f5618458f0d7f0a64c28273b2bd6b6de86e4a98-image.png"
+    ],
+    "visual": "Два оригинальных изображения проверены: plugin deep dive и график поверхностей; не полный dashboard",
+    "size": "Не установлен",
+    "data": "Официальная внутренняя demo/testing среда; видны plugin calls и users, сырых данных нет",
+    "kpis": [
+      [
+        "Active employees",
+        "1,920"
+      ],
+      [
+        "Interactions",
+        "28,600"
+      ],
+      [
+        "Resolution rate",
+        "64%"
+      ],
+      [
+        "CSAT",
+        "82%"
+      ]
+    ],
+    "sections": [
+      "Overview: usage and satisfaction",
+      "User Insights: platforms, adoption",
+      "Plugin success / served / used / unsuccessful",
+      "Triage, ticketing, raw interaction drilldown"
+    ],
+    "strength": "Максимальная предметная близость к внутреннему Slack-ассистенту; диагностика конкретных функций",
+    "limit": "Скриншот deep dive не является executive overview; цветовой выбор второго графика и легенда требуют улучшения.",
+    "trend": "Interactions per week",
+    "series": [
+      3800,
+      4200,
+      4400,
+      4800,
+      5300,
+      6100
+    ],
+    "unit": "events",
+    "groups": [
+      "Enterprise Search",
+      "Forms",
+      "Grant Software Access",
+      "Smart Handoff",
+      "People Registry"
+    ],
+    "group": [
+      13865,
+      4550,
+      2776,
+      2127,
+      1774
+    ],
+    "groupUnit": "calls (первые пять видимых строк оригинального demo screenshot)",
+    "observed": true
+  },
+  {
+    "id": "05-glean",
+    "name": "Glean — Assistant Insights",
+    "type": "B",
+    "focus": "Enterprise search & assistant • adoption, engagement, quality",
+    "url": "https://docs.glean.com/administration/insights/assistant-insights",
+    "original": "https://www.glean.com/blog/insights-admin-chat",
+    "visual": "Официальная документация с подробным описанием разделов и видеодемонстрацией; полный визуальный оригинал не получен",
+    "size": "Не установлен",
+    "data": "CSV export только авторизованным пользователям; публичный dataset не найден",
+    "kpis": [
+      [
+        "Monthly active assistant users",
+        "1,850"
+      ],
+      [
+        "Assistant / Glean MAU",
+        "74%"
+      ],
+      [
+        "Chat messages",
+        "19,200"
+      ],
+      [
+        "Gleanbot interactions",
+        "4,600"
+      ]
+    ],
+    "sections": [
+      "Reach: DAU / WAU / MAU",
+      "Engagement across Chat, AI answers, summaries, Gleanbot",
+      "Quality and feedback",
+      "Departments / date range / CSV"
+    ],
+    "strength": "Отдельные вопросы reach, engagement и quality; выделение Slack/Teams взаимодействий",
+    "limit": "Знаменатель adoption — total Glean MAU, а не все сотрудники; нельзя смешивать.",
+    "trend": "Assistant MAU",
+    "series": [
+      1180,
+      1320,
+      1490,
+      1580,
+      1720,
+      1850
+    ],
+    "unit": "users",
+    "groups": [
+      "Chat",
+      "Gleanbot",
+      "AI answers",
+      "Summaries"
+    ],
+    "group": [
+      19200,
+      4600,
+      3800,
+      2400
+    ]
+  },
+  {
+    "id": "06-chatgpt",
+    "name": "ChatGPT Enterprise — Workspace Analytics",
+    "type": "B",
+    "focus": "AI assistant • adoption funnel, tasks, benchmarks",
+    "url": "https://academy.openai.com/public/clubs/admins-6o6xf/resources/chatgpt-enterprise-user-analytics-guide",
+    "original": "https://help.openai.com/en/articles/10875114-workspace-analytics-for-chatgpt-enterprise-and-edu",
+    "visual": "Официальное руководство и видео Academy; full-page screenshot не получен",
+    "size": "Не установлен",
+    "data": "CSV доступен в tenant; общедоступные данные не получены",
+    "kpis": [
+      [
+        "Seats purchased",
+        "3,000"
+      ],
+      [
+        "Seats enabled",
+        "2,820"
+      ],
+      [
+        "Activated",
+        "2,380"
+      ],
+      [
+        "WAU",
+        "1,940"
+      ]
+    ],
+    "sections": [
+      "Access → activation → habitual usage",
+      "WAU and message trends",
+      "Task categories / organizational unit heatmap",
+      "GPT, project, tool and skills usage; benchmarks / survey"
+    ],
+    "strength": "Логика последовательной диагностики потерь; определения знаменателей и benchmark",
+    "limit": "Описание UI обновлялось; считать данные о задачах агрегированными, а surveys — самоотчётом.",
+    "trend": "Weekly active users",
+    "series": [
+      1240,
+      1390,
+      1540,
+      1690,
+      1810,
+      1940
+    ],
+    "unit": "users",
+    "groups": [
+      "Enabled",
+      "Activated",
+      "WAU"
+    ],
+    "group": [
+      2820,
+      2380,
+      1940
+    ]
+  },
+  {
+    "id": "07-gemini",
+    "name": "Google Workspace — Gemini Usage Reports",
+    "type": "B",
+    "focus": "AI feature adoption • org and user-level",
+    "url": "https://knowledge.workspace.google.com/admin/generative-ai/review-gemini-usage-in-your-organization",
+    "original": "https://workspaceupdates.googleblog.com/2024/12/gemini-per-app-usage-reporting-admin-console.html?hl=en",
+    "visual": "Официальный анонс с демонстрацией UI; полный скриншот не извлечён",
+    "size": "Не установлен",
+    "data": "Отчёты администратора и audit logs; публичный dataset не получен",
+    "kpis": [
+      [
+        "Eligible users",
+        "3,000"
+      ],
+      [
+        "Active Gemini users",
+        "1,740"
+      ],
+      [
+        "Adoption",
+        "58%"
+      ],
+      [
+        "Feature interactions",
+        "21,300"
+      ]
+    ],
+    "sections": [
+      "Org-level usage",
+      "Gemini usage per app",
+      "Feature adoption and interaction counts",
+      "User-level usage and last activity"
+    ],
+    "strength": "Разделяет reach и интенсивность, раскрывает adoption по приложению и функции",
+    "limit": "Административный отчёт, не полная модель business impact и качества AI.",
+    "trend": "Active Gemini users",
+    "series": [
+      810,
+      970,
+      1150,
+      1380,
+      1550,
+      1740
+    ],
+    "unit": "users",
+    "groups": [
+      "Gmail",
+      "Docs",
+      "Meet",
+      "Gemini app"
+    ],
+    "group": [
+      7400,
+      5200,
+      3500,
+      5200
+    ]
+  },
+  {
+    "id": "08-slack",
+    "name": "Slack — Organization Analytics",
+    "type": "B",
+    "focus": "Internal digital product • collaboration & AI",
+    "url": "https://trailhead.salesforce.com/content/learn/modules/slack-analytics-and-metrics/access-slack-usage-data",
+    "original": "https://slack.com/help/articles/360057638533-Understand-the-data-in-your-Slack-analytics-dashboard",
+    "images": [
+      "https://res.cloudinary.com/hy4kyit2a/f_auto/fl_lossy/q_70/learn/modules/slack-analytics-and-metrics/access-slack-usage-data/images/4a897b98e06907c591a6c8cb502e0969_kix.28v8lm1onc4f.png"
+    ],
+    "visual": "Оригинальный скриншот Salesforce Trailhead проверен; верхняя часть страницы, не полная",
+    "size": "255 total members в Slack Demo, не реальный headcount; вне предпочтительного диапазона",
+    "data": "Demo: total 255, claimed 19, monthly active 0. Не использовать как пример здорового adoption.",
+    "kpis": [
+      [
+        "Total members",
+        "255"
+      ],
+      [
+        "Claimed",
+        "19"
+      ],
+      [
+        "Monthly active",
+        "0"
+      ]
+    ],
+    "sections": [
+      "Membership and claimed users",
+      "Active members trend",
+      "Workspaces, channels, members",
+      "Messages and file sharing; AI / Slackbot tab"
+    ],
+    "strength": "Структура organization → workspace → channel → member; нативная Slack терминология",
+    "limit": "Демо с нулевой активностью; скриншот неполный; collaboration ≠ assistant impact.",
+    "trend": "Weekly active members (отдельный synthetic scenario)",
+    "series": [
+      1100,
+      1220,
+      1300,
+      1480,
+      1510,
+      1600
+    ],
+    "unit": "users",
+    "groups": [
+      "Public channels",
+      "Private channels",
+      "DM"
+    ],
+    "group": [
+      54,
+      23,
+      23
+    ]
+  },
+  {
+    "id": "09-github-copilot-powerbi",
+    "name": "GitHub Copilot — Adoption Analytics Power BI",
+    "type": "A",
+    "focus": "AI coding assistant • source PBIX and sample JSON",
+    "url": "https://github.com/github-copilot-resources/copilot-metrics-viewer-power-bi",
+    "original": "https://github.com/github-copilot-resources/copilot-metrics-viewer-power-bi/blob/main/samples/GitHub%20Copilot%20-%20Adoption%20Details.pbix",
+    "images": [
+      "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer-power-bi/main/assets/main_dashboard.png",
+      "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer-power-bi/main/assets/kpi_savings.png",
+      "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer-power-bi/main/assets/activity_dashboard.png",
+      "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer-power-bi/main/assets/user_activity_dashboard.png"
+    ],
+    "dataset": "https://github.com/github-copilot-resources/copilot-metrics-viewer-power-bi/blob/main/samples/copilot_adoption_details_response_sample.json",
+    "visual": "Четыре изображения и PBIX подтверждены GitHub API; изображения не отрендерены в текущем сеансе",
+    "size": "Не установлен",
+    "data": "Открытый sample JSON, 9 443 687 bytes; происхождение real/synthetic не подтверждено; MIT repo, не проверена отдельная лицензия данных",
+    "kpis": [
+      [
+        "Licensed developers",
+        "620"
+      ],
+      [
+        "Active developers",
+        "480"
+      ],
+      [
+        "Acceptance rate",
+        "34%"
+      ],
+      [
+        "Potential hours saved (model)",
+        "420"
+      ]
+    ],
+    "sections": [
+      "KPI overview and savings assumptions",
+      "Adoption / activity trends",
+      "IDE / model / language / agent vs chat",
+      "User drilldown and credits"
+    ],
+    "strength": "Воспроизводимый исходный BI-артефакт и опубликованный dataset; наиболее удобен для независимой репликации",
+    "limit": "Savings и acceptance не доказывают productivity; нужен Power BI Desktop для оригинала.",
+    "trend": "Active developers",
+    "series": [
+      270,
+      310,
+      365,
+      400,
+      450,
+      480
+    ],
+    "unit": "users",
+    "groups": [
+      "Python",
+      "TypeScript",
+      "Java",
+      "Other"
+    ],
+    "group": [
+      36,
+      31,
+      19,
+      14
+    ]
+  },
+  {
+    "id": "10-langfuse",
+    "name": "Langfuse — Live Example Project",
+    "type": "A",
+    "focus": "AI assistant • reliability, cost, evaluation",
+    "url": "https://langfuse.com/docs/demo",
+    "original": "https://langfuse.com/cloud/demo?utm_source=docs&utm_campaign=demo_project&utm_content=project",
+    "visual": "Публичный shared live demo, заявлен самим автором; UI визуально не проверен",
+    "size": "Не применимо: shared demo, не компания-пользователь",
+    "data": "Реальная активность demo-приложений согласно документации, не production dataset предприятия; экспорт не получен",
+    "kpis": [
+      [
+        "Traces",
+        "24,500"
+      ],
+      [
+        "Error rate",
+        "2.1%"
+      ],
+      [
+        "P95 latency",
+        "3.8 s"
+      ],
+      [
+        "Cost / successful trace",
+        "$0.024"
+      ]
+    ],
+    "sections": [
+      "Volume / errors / latency / cost",
+      "Model and trace breakdown",
+      "Quality scores / user feedback",
+      "Trace → span → individual investigation"
+    ],
+    "strength": "Покрывает операционную сторону AI, отсутствующую в adoption-only отчетах",
+    "limit": "Техническая observability, не охват сотрудников; нужна связка с adoption/HR denominator.",
+    "trend": "P95 latency (seconds)",
+    "series": [
+      4.8,
+      4.6,
+      4.2,
+      4.4,
+      4,
+      3.8
+    ],
+    "unit": "s",
+    "groups": [
+      "Retrieval",
+      "LLM generation",
+      "Tool call",
+      "Other"
+    ],
+    "group": [
+      1.3,
+      2.1,
+      0.7,
+      0.3
+    ],
+    "groupUnit": "illustrative component latency, not additive P95"
+  }
+]
