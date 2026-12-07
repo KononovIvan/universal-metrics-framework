@@ -1,6 +1,6 @@
 # Method selection and composition
 
-**Candidate version: 0.2-pilot.1 — 2026-12-08. Original UBMF synthesis.**
+**Candidate version: 0.3-design-routing — 2026-12-08. Original UBMF synthesis.**
 
 This is a decision procedure for the bounded pilot, not a validated universal classifier. Several method combinations may be valid. Judge the resulting definitions and coverage of the current task.
 
@@ -9,6 +9,19 @@ This is a decision procedure for the bounded pilot, not a validated universal cl
 Identify the audience, decision, requested claim, mandatory questions and output. Record entity and population, payer/user/beneficiary where relevant, business mechanics, stage, natural usage frequency and horizon. Mark unavailable or ambiguous facts.
 
 Set data mode to OPEN or STRICT and AUDIT to on or off using [Data Policy](../data-availability/POLICY.md). Check key data prerequisites before generating a large map.
+
+## 1a. Mandatory deliverable branch
+
+Before selecting methodologies, identify metric-map scope, data mode and dashboard intent separately. Use [Data Policy](../data-availability/POLICY.md).
+
+| Customer intent | Route | Required result |
+|---|---|---|
+| Metric map or instrumentation requirements only | NONE; OPEN for conceptual design, STRICT for confirmed-data scope | Definitions, coverage, relationships, readiness and gaps; no dashboard unless requested. |
+| Target dashboard, future design, mockup, prototype | TARGET; normally OPEN | Target metric map and fully illustrated required visuals; missing data become implementation requirements, not empty mockups. |
+| Actual performance report, working dashboard on supplied data, operational monitoring | OPERATIONAL; STRICT for actual data | Implementable map, verified values, truthful no-data states and separate gaps. |
+| Both future design and current reporting | BOTH; OPEN target and STRICT operational branches | Clearly separate views/artifacts, linked compatible definitions and separate verdicts. |
+
+"Design a dashboard" may be ambiguous: infer from intended use (design review vs actual decisions), not the file extension or existence of JSON. Clarify material ambiguity; if unable, state the assumption and avoid unsupported actual claims. Explicitly constrained TARGET may use STRICT metric scope and synthetic demonstration values for permitted metrics. Do not apply OPERATIONAL rules to TARGET just because data are missing. Never mix demo and actual values in a factual total or claim. Follow the corresponding [design branch](../dashboard-design/METHODS.md) and [acceptance](../dashboard-design/RUBRIC.md).
 
 ## 2. Select a small relevant set
 
@@ -49,13 +62,13 @@ Revisit dependent definitions and calculations when the goal, entity, population
 
 Stop expanding the map when each mandatory question has a supported definition/answer or an explicit gap, key relationships are coherent, required data and limitations are recorded, and each additional metric has a concrete decision, diagnostic or guardrail purpose. Optional breadth is not a reason to keep generating.
 
-A map is ready for acceptance review when [the metric criteria](../validation/RUBRIC.md) can be decided from evidence. A dashboard is ready for review when its required answers and interactions can be checked in the rendered artifact. Unverified critical requirements remain unverified.
+A map is ready for acceptance review when [the metric criteria](../validation/RUBRIC.md) can be decided from evidence. A dashboard is ready for review when required visuals, answers and interactions can be checked in the applicable TARGET demonstration or OPERATIONAL factual artifact. Unverified critical requirements remain unverified.
 
 ## 6. Compact route record
 
 Provide five fields, scaled to the task:
 
-- Decision and requested claim.
+- Decision, requested claim, map scope, data mode and dashboard intent, with justification.
 - Entity/population/horizon and material facts.
 - Selected method roles and their relevance.
 - Important exclusions, conflicts or acceptable alternatives.

@@ -1,5 +1,5 @@
 # Dashboard Design — methodologies for presenting analytical information
-Candidate version 0.2-integrated, 2026-12-08. Source verification depth remains inherited from v0.1. A separate UBMF module that does not change the primary objective of constructing a metric map. The sources below are classified as research, organizational standards/guidance, or author-developed practice. No single formal dashboard quality standard has been established here; UBMF's working rules are a synthesis.
+Candidate version 0.3-design-routing, 2026-12-08. Source verification depth remains inherited from v0.1. A separate UBMF module that does not change the primary objective of constructing a metric map. The sources below are classified as research, organizational standards/guidance, or author-developed practice. No single formal dashboard quality standard has been established here; UBMF's working rules are a synthesis.
 
 ## 1. Primary sources and applicability
 **DD01 Stephen Few — Information Dashboard Design; Assessing the Effectiveness of a New Dashboard's Design (2010).** An author-developed monitoring methodology focused on situational awareness. Assess the overall screen before individual charts; make important information visible before secondary information; enable comparisons without mental arithmetic; make data status and freshness clear. For monitoring tasks an overview can communicate status, with analytical details separate. Few's strict definition fits one screen; choose screenfit, scrolling or drill-down from the current brief and display constraints, without presenting a long report as literally meeting Few's definition. The author's checklist was read, not the entire book. https://www.perceptualedge.com/blog/?p=672
@@ -33,6 +33,30 @@ E. Context: provide period, time zone, population, comparison and material fresh
 F. Encoding: consistent colors and units, minimal decoration without losing context, sufficient contrast, labels and common scales for comparable small multiples. Bars start at zero; line charts may use a clearly labeled nonzero scale when necessary and not misleading. Do not rely on color alone. Do not combine unrelated metrics on dual axes without a rigorous justification.
 G. Interaction: implement filters, drill-through, export and navigation required by the current brief. Preserve scope; provide no-data states and applicable keyboard/focus behavior. Rapid monitoring should expose key status without unnecessary actions. Static reports need no interaction unless requested.
 H. Validation: semantic/data checks separately from visual heuristics and task tests. A screenshot establishes only the visible state; filter behavior, data, trends and usability require separate verification. Do not claim a quality certificate on behalf of source authors.
+
+## 2a. Mandatory design branch: TARGET or OPERATIONAL (UBMF synthesis)
+
+Choose by [Routing](../routing/ROUTING.md) and [Data Policy](../data-availability/POLICY.md). Monitoring, analysis and reporting are profiles; any can have a target prototype or operational implementation.
+
+### TARGET — design review of future analytics
+
+1. Start with target questions and metric definitions. Unless the brief explicitly limits scope, retain necessary measures even when fields/history are missing. Choose visuals by analytical purpose, not one chart per metric by default.
+2. Specify each required visual's metric IDs, axes, units, dimensions, windows, comparisons, aggregation and interactions. Record missing instrumentation separately.
+3. Render complete representative charts, cards, tables, cohorts and required interactions. When verified actual examples are unavailable or insufficient to demonstrate the design, use clearly labeled synthetic demonstration data. An empty chart, title-only card or "No data" placeholder is not an adequate demonstration of a required target visualization. Show missing-data states as additional states where relevant, not instead of populated design.
+4. Prefer one coherent separate synthetic dataset for the prototype or a clearly separate demo view. Values must obey definitions, denominators, windows, partitions, constraints and aggregation relationships; check cross-chart and filter consistency. Illustrative distributions, trends and targets are not observations or agreed business targets.
+5. Prominently label "TARGET PROTOTYPE — SYNTHETIC / DEMONSTRATION DATA — NOT ACTUAL PERFORMANCE". Label provenance in views and exports. If using real data, keep actual values in separately labeled views/artifacts; never mix demo and actual in calculations or conclusions. Synthetic values do not establish readiness.
+6. Supply an implementation gap list (metric ID, required sources/events/fields/grain/history, validation needed). If the brief forbids synthetic data, obey it: use suitable verified examples or annotated specifications and disclose which populated states cannot be demonstrated. Do not claim acceptance of required unverified prototype states.
+
+### OPERATIONAL — factual analysis and decisions
+
+1. Use the implementable map and STRICT actual-data rules. Reconcile consequential values with validated inputs; a schema or chart is not proof of readiness.
+2. Use verified observations only. Distinguish true zero, missing data, undefined metric and partial history. For unavailable required measures, show truthful labeled no-data states when useful or separate gaps as required. Never fill them with demo values.
+3. Verify actual calculations, filters, aggregation, scope, freshness, provenance and required states. A missing required actual answer is incomplete unless a gap is permitted.
+4. Report unimplemented target measures separately if a target map is requested.
+
+### BOTH
+
+Keep TARGET and OPERATIONAL artifacts or views clearly separate, with compatible shared definitions but no demo values in factual views. Validate each branch separately. Missing actual data alone is not a target design defect; a working mockup does not establish operational readiness.
 
 ## 3. Integration with design and audit
 First establish audience, decisions and analytical profile, then use [RUBRIC.md](RUBRIC.md) for requirement-level evidence instead of a weighted total. Follow [routing/ROUTING.md](../routing/ROUTING.md). Do not impose the same metrics on all products or substitute ROI/impact for adoption/usage. The third-party benchmark search remains discontinued.

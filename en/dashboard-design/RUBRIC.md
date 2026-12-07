@@ -1,6 +1,6 @@
 # Dashboard acceptance and evidence
 
-Candidate version 0.2-integrated, 2026-12-08. UBMF synthesis based on [METHODS.md](METHODS.md) and [Metric Design](../frameworks/METRIC_DESIGN.md). Practical acceptance, not a published standard. Requirement-level evidence replaces weighted scores.
+Candidate version 0.3-design-routing, 2026-12-08. UBMF synthesis based on [METHODS.md](METHODS.md) and [Metric Design](../frameworks/METRIC_DESIGN.md). Practical acceptance, not a published standard. Requirement-level evidence replaces weighted scores.
 
 ## 1. Applicability
 
@@ -8,13 +8,26 @@ Record audience, decisions, deliverables, data mode, period, display constraints
 
 Evidence levels: E0 description/thumbnail; E1 partial visible state; E2 complete relevant visible report; E3 rendered report with relevant data and interaction checks. These are evidence descriptions, not grades. A screenshot proves only its visible state.
 
+## 1a. Branch-specific acceptance
+
+Record TARGET or OPERATIONAL (separate verdicts for BOTH) and data mode before review. Apply these checks in addition to D1–D9.
+
+| ID | TARGET | OPERATIONAL |
+|---|---|---|
+| B1 | Required questions have suitable visuals or presentations, including necessary uninstrumented metrics unless scope is explicitly restricted. | Required actual answers are supported by verified data or an explicitly permitted gap. |
+| B2 | Required visualizations are populated in representative states using verified examples or labeled synthetic fixtures; empty placeholders alone fail the required prototype deliverable. | No synthetic observations in factual views; distinguish zero, missing, undefined and partial data. |
+| B3 | Demo provenance is prominent; coherent values obey formulas, units, time, partitions and filters; no actual business claims or readiness upgrade. | Actual values reconcile with verified sources, definitions, filters, windows and aggregation; provenance and freshness checked. |
+| B4 | Check design and interactions on representative demo scenarios; document data and instrumentation gaps. Missing real data alone is not a design defect. | Check actual-data states and functionality; report gaps; a mockup cannot establish readiness. |
+
+For TARGET use independent reference answers from the declared demo fixture, not claims about real business performance. Report target-design acceptance and actual-data readiness separately. For OPERATIONAL use actual-source reference answers. If synthetic data are prohibited and real examples are insufficient, honor the restriction and mark affected required checks unverified or requires-correction. Unlabeled demo data, factual claims based on demo data, mixed factual/demo totals and missing required populated target visualizations without an agreed exception block the relevant acceptance.
+
 ## 2. Requirement checks
 
 Freeze applicable checks and alternatives before comparative assessment; record status and specific evidence.
 
 | ID | Check | Observable evidence |
 |---|---|---|
-| D1 | Answers | Correct retrievable answer or explicitly permitted gap for every mandatory question. |
+| D1 | Answers | TARGET: correct demonstrable answer on declared fixture; OPERATIONAL: correct actual answer or permitted gap for each mandatory question. |
 | D2 | Reconciliation | Values, definitions, units, populations, windows and comparisons match the checked map and calculations. |
 | D3 | Context | Scope, comparisons, labels and filters clear; partial periods and undefined results distinguished. |
 | D4 | Encoding | Scales, marks, ordering and labels fit comparisons; exact values available where needed; no material distortion. |
@@ -28,7 +41,7 @@ Visual preference is separate. Record formula/data defects against [metric-map a
 
 ## 3. Task-based inspection
 
-1. Establish expected answers independently from source data and agreed definitions.
+1. Establish expected answers independently from the declared demo fixture (TARGET) or verified actual data (OPERATIONAL), using agreed definitions.
 2. Give a reader the rendered report and tasks without the key. Record answers, locations, interactions and missing answers.
 3. Freeze responses, then compare to key; do not credit outside knowledge.
 4. Inspect required rendered states and reconcile values; source code alone cannot establish behavior.
@@ -38,7 +51,7 @@ Model reader checks do not constitute human usability tests. If the reader has s
 
 ## 4. Defects and acceptance
 
-Blocking defects include incorrect critical values/denominators, fabrication, double counting, unsupported causality, missing required answers, misleading encoding or failed required functionality. Missing evidence is unverified, not a proven defect. A data gap is acceptable only when permitted.
+Blocking defects include incorrect critical values/denominators, fabrication, double counting, unsupported causality, missing required answers, misleading encoding or failed required functionality. Missing evidence is unverified, not a proven defect. An actual-data gap is acceptable for operational acceptance only when permitted; missing real data alone is not a target design defect. Apply B1–B4.
 
 - **Pass for declared scope:** all applicable mandatory requirements pass, critical claims verified, no blocking defect.
 - **Requires correction:** demonstrated material defect prevents acceptance.

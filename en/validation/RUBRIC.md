@@ -1,10 +1,14 @@
 # Metric-map acceptance and evidence
 
-Candidate version 0.2-integrated, 2026-12-08. Task-specific UBMF acceptance, not a certified standard. No weighted total or model vote substitutes for evidence.
+Candidate version 0.3-design-routing, 2026-12-08. Task-specific UBMF acceptance, not a certified standard. No weighted total or model vote substitutes for evidence.
 
 ## 1. Scope
 
 Record decision, mandatory questions, available data, permitted assumptions, alternatives and gaps before generation. Apply [data policy](../data-availability/POLICY.md): OPEN/STRICT and independent AUDIT. Evaluate the agreed task, not the number of metrics or methods.
+
+## 1a. Conceptual versus implementable acceptance
+
+For OPEN design, evaluate necessary definitions, question coverage, relationships and explicit data requirements even if sources do not exist. A necessary, correctly defined metric with a documented readiness gap can pass conceptual design; its actual calculability and actual numerical results remain unavailable or unverified, not pass. STRICT implementation requires confirmed prerequisites and validation of actual data; keep other measures separate. Combined tasks require independent design and actual-readiness/calculation verdicts. A synthetic fixture can demonstrate formula behavior but not establish availability or business performance.
 
 ## 2. Checks
 
@@ -15,7 +19,7 @@ For each applicable requirement, record evidence and pass / requires-correction 
 | M1 | Coverage and relevance | Supported measure or explicitly permitted gap per mandatory question; each core metric tied to a decision/question. |
 | M2 | Metric contract | Definition, entity, population, unit, grain, window, numerator/denominator for ratios, exclusions and version where relevant. |
 | M3 | Calculation | Reproducible rule, valid aggregation, independently checked reference results and stated rounding tolerance. |
-| M4 | Feasibility and provenance | Actual fields, keys, history and permissions; separate implementable, conditional and unavailable measures. |
+| M4 | Feasibility and provenance | Conceptual: required fields, grain and history specified with readiness/gaps. Implementable: verify actual fields, keys, history and permissions; separate implementable, conditional and unavailable measures. |
 | M5 | Comparability | Compatible definitions, currencies, periods, populations and maturity, or explicit reconciliation. |
 | M6 | Relationships and consistency | Exact calculations distinct from hypotheses, evidence, partitions and diagnostics; no calculation cycles or material duplicates. |
 | M7 | Interpretation and validity | Claims fit evidence; limitations and alternative explanations explicit; activity alone does not prove proficiency, impact or savings. |
@@ -32,7 +36,7 @@ Critical/blocking defects invalidate a material decision or mandatory result: fa
 - **Unverified:** necessary evidence is missing.
 - **Not applicable:** outside agreed scope, with justification.
 
-Do not count unverified as pass. An explicit data gap is acceptable only if the brief permits it. Customer preference is distinct from mathematical correctness.
+Do not count unverified as pass. An unresolved actual-data gap is acceptable for actual-result acceptance only if permitted; it is not by itself a conceptual-design defect. Customer preference is distinct from mathematical correctness.
 
 ## 4. Separate evaluation targets
 

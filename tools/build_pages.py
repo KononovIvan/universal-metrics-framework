@@ -101,7 +101,7 @@ def prepare():
         "UBMF is a methodology and routing guide for analytical agents. "
         "It translates customer tasks and available data into metric maps, definitions, "
         "diagnostic relationships and, when requested, dashboards.\n\n"
-        "**Status:** candidate 0.2-integrated; trial use, not a validated universal system.\n\n"
+        "**Status:** candidate 0.3-design-routing; trial use, not a validated universal system.\n\n"
         "## Begin\n\n"
         "- [Start here](START_HERE.md) — operating instructions for an analytical task.\n"
         "- [Method routing](routing/ROUTING.md) — select and combine approaches.\n"
@@ -135,7 +135,7 @@ def export():
         "Read Start here first. Follow the current task, the routing and data constraints. "
         "Read only applicable methodology modules, then validate the result. "
         "A dashboard is optional unless requested. These are plain-text Markdown representations "
-        "with direct absolute links. Do not invent data.\n\n"
+        "with direct absolute links. Never invent factual data. TARGET prototypes use clearly labeled, coherent synthetic demonstrations when needed, unless prohibited; OPERATIONAL views use verified actual values only.\n\n"
         "## Documents\n\n" + "\n".join(links) + "\n"
         + f"- [Metric JSON schema]({BASE}markdown/{SCHEMA})\n"
     )
