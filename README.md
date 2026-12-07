@@ -24,4 +24,3 @@
 - [Dashboard Design — методологии](dashboard-design/METHODS.md)
 - [Dashboard Design — аудит качества](dashboard-design/RUBRIC.md)
 - [Чекпоинт методологического исследования](research/CHECKPOINT.md)
-- [Исследование эталонных дашбордов](dashboard-examples/BRIEF.md) и [его чекпоинт](dashboard-examples/CHECKPOINT.md)
