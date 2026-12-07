@@ -1,4 +1,38 @@
-# Data availability modes
-OPEN (default): construct a complete conceptual map; make assumptions about typical data only explicitly. STRICT: consider only sources and fields listed by the user; do not add missing ones. If data descriptions are incomplete, do not assume all CRM/LMS fields are available.
-Statuses: confirmed (fields and grain confirmed), probable (user assumes availability), clarify (explicit clarification needed), unknown (OPEN only), absent (explicitly unavailable), invalid (known data do not support correct calculation). In STRICT, confirmed metrics form the implementable subset after validation; probable/clarify form a separate conditional list; do not include unknown/absent/invalid in the implementable map. In OPEN, candidates with unknown readiness remain in the conceptual map.
-AUDIT is an independent switch: compare existing definitions, identify conflicts, duplicates, gaps, inconsistent grain and diagnostic gaps. Do not treat a source name as proof of its fields. For each candidate record minimum data requirements, accuracy, period, joins, unknowns and alternative proxies with limitations.
+# Data policy and audit switch
+
+**Candidate version: 0.2-pilot.1 — 2026-12-08.**
+
+Use two independent settings:
+
+- **Data mode:** OPEN or STRICT. Default to OPEN for conceptual design unless the brief restricts data. Explicitly supplied restrictions take precedence.
+- **AUDIT:** off or on. Enable it when assessing an existing metric system. AUDIT is not a third data mode.
+
+## Data modes
+
+**OPEN:** construct the conceptual map required by the task. Typical data may be discussed only as explicit assumptions or future requirements. Unknown readiness does not authorize fabricated records or calculated values.
+
+**STRICT:** use only the sources, fields and relevant history supplied or explicitly confirmed for this task. A source-system name does not prove particular fields exist. Unavailable measures may be listed as gaps or future candidates; they cannot enter the implementable subset.
+
+Both modes prohibit inventing facts, records, sources, targets or numerical results.
+
+## Readiness status
+
+| Status | Meaning |
+|---|---|
+| confirmed | Required fields, keys, grain and relevant history are established. Calculation still requires validation of actual records and applicable conditions. |
+| probable | Availability is asserted as likely but not confirmed. |
+| clarify | A specific clarification is needed. |
+| unknown | Availability has not been established; conceptual candidates in OPEN only. |
+| absent | Required data are explicitly unavailable. |
+| invalid | Available data do not support the proposed calculation or interpretation. |
+
+The implementable subset contains confirmed measures after the necessary validation. Keep probable/clarify measures conditional and show what must be resolved. Do not include unknown/absent/invalid measures in the implementable subset. In STRICT, describe missing required fields as clarify, absent or invalid as the evidence warrants; do not assume typical fields.
+
+Record minimum requirements, source provenance, period/history, join keys, grain, completeness, duplicates, timing and other material limitations. Separate schema availability from confidence in the actual values.
+
+## Independent AUDIT behavior
+
+Compare existing definitions with the task, available data and appropriate definitions. Identify conflicts, substantive duplicates, missing questions, inconsistent grain and missing diagnostics. Retain useful existing definitions; record any changed version and consequence.
+
+A proxy can be proposed with its construct and limitations, but must not silently replace an unavailable required measure. An honest gap satisfies a feasibility assessment when allowed; it does not manufacture the requested numerical answer.
+

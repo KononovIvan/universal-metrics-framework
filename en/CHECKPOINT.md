@@ -1,3 +1,19 @@
+# Active checkpoint — 2026-12-08
+
+## Completed integration: 0.2-integrated candidate
+
+User request: incorporate the external model's routing/composition methodology into both language versions; prepare the guide for ordinary analytical tasks; pause further catalog research and new tests. Source: user-supplied en.zip candidate 0.2-pilot.1, compared against repository commit 59a2d160433ccde2c3d35ae670cedb5eb371791e. Acceptance: matching language paths, connected analytical entry point, retained registry, compatible data/design/acceptance rules, no customer-specific test data or historical evaluation outputs imported.
+
+Imported en/routing/ROUTING.md and en/generation/PROTOCOL.md with exact source Git blob hashes, translated to ru. Integrated related guidance: entry point and separate MAINTAINING.md; independent AUDIT, aggregation rules, scope-specific acceptance, metric and dashboard methods. Other affected files adapted to this repository (no links to absent evaluation artifacts); not a byte-for-byte import of the archive as a whole. Existing catalog and original source limitations retained. Historical evaluation discussion retained unchanged. No Nebi data, reference keys, experiment outputs or test infrastructure imported. The archive reports bounded tests on its own frozen version; these are not new tests of the integrated guide and no incremental UBMF advantage was established by its reported pair.
+
+Status: candidate ready for trial use, not validated. No new analytical experiment or source research launched. Language structure and link checks are integration checks, not proof of execution reliability or translation validity.
+
+## Next action
+
+For an ordinary analytical task, give the agent the current brief and data and [START_HERE.md](START_HERE.md); follow routing, output an inspectable decision record and apply task-specific acceptance. Repository modification is not required. For development, start with [MAINTAINING.md](MAINTAINING.md). Do not deepen the catalog or start new evaluation without an explicit user instruction. Prior source-research backlog remains open but paused. Third-party dashboard benchmark search stays closed. Evaluation proposals remain in [DISCUSSION.md](DISCUSSION.md); any new comparative test needs a separately agreed scope.
+
+## Historical checkpoint (superseded where conflicting)
+
 # UBMF checkpoint — 2026-12-07
 
 ## User decision: discontinue the benchmark dashboard search

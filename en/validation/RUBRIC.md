@@ -1,7 +1,43 @@
-# Quality criteria and tests
-Blocking errors: invented data in STRICT, incorrect formulas/grain, calculation cycles, double counting, false causality, invented sources, contradictory definitions, failure to distinguish a concept from calculation readiness.
-Assess coverage of questions, relevance, correctness, consistency, non-redundancy, feasibility, diagnostic depth, interpretability, traceability and adaptability. For each dimension: 0 absent, 1 partial, 2 complete and verified; do not represent self-review as independent expert assessment.
-Tests: B2B SaaS, e-commerce, marketplace, EdTech, media, project services, AI usage-based, manufacturing, delivery. For each, test OPEN/STRICT/AUDIT, a reference list of required questions and adversarial cases (zero denominator, immature cohorts, multiple currencies, join duplicates, changed events, partial refunds, heterogeneous mix). Validate formula identities using synthetic data; compare against independent expert metric maps; maintain an error log. Status: tests not yet performed.
+# Metric-map acceptance and evidence
 
-## Additional checks
-For metric maps use frameworks/METRIC_DESIGN.md: question/decision, signal validity, denominator, comparability, coverage, gaming risks, and no substitution of economic impact for usage. For a dashboard apply dashboard-design/RUBRIC.md separately (it does not replace this validation). Maintain separate statuses for the metric map and report; do not compensate for metric errors with visual quality.
+Candidate version 0.2-integrated, 2026-12-08. Task-specific UBMF acceptance, not a certified standard. No weighted total or model vote substitutes for evidence.
+
+## 1. Scope
+
+Record decision, mandatory questions, available data, permitted assumptions, alternatives and gaps before generation. Apply [data policy](../data-availability/POLICY.md): OPEN/STRICT and independent AUDIT. Evaluate the agreed task, not the number of metrics or methods.
+
+## 2. Checks
+
+For each applicable requirement, record evidence and pass / requires-correction / unverified / not-applicable.
+
+| ID | Check | Evidence for consequential metrics |
+|---|---|---|
+| M1 | Coverage and relevance | Supported measure or explicitly permitted gap per mandatory question; each core metric tied to a decision/question. |
+| M2 | Metric contract | Definition, entity, population, unit, grain, window, numerator/denominator for ratios, exclusions and version where relevant. |
+| M3 | Calculation | Reproducible rule, valid aggregation, independently checked reference results and stated rounding tolerance. |
+| M4 | Feasibility and provenance | Actual fields, keys, history and permissions; separate implementable, conditional and unavailable measures. |
+| M5 | Comparability | Compatible definitions, currencies, periods, populations and maturity, or explicit reconciliation. |
+| M6 | Relationships and consistency | Exact calculations distinct from hypotheses, evidence, partitions and diagnostics; no calculation cycles or material duplicates. |
+| M7 | Interpretation and validity | Claims fit evidence; limitations and alternative explanations explicit; activity alone does not prove proficiency, impact or savings. |
+| M8 | Sufficiency and economy | Required diagnostics and guardrails; optional additions serve decisions without obscuring them. |
+
+Schema conformity is structural only. For tiny fixtures check every requested result; for actual tasks check all decision-critical calculations and representative cases of each distinct calculation pattern. Record unverified areas. Zero denominator yields an undefined metric, not an automatically not-applicable correctness requirement.
+
+## 3. Verdict
+
+Critical/blocking defects invalidate a material decision or mandatory result: fabricated facts/fields/data/sources, wrong key formula/grain, material double counting, conflicting definitions, calculation cycles, unsupported causal conclusion, missing required answer despite available evidence. Major defects need correction and block if mandatory; minor defects may be accepted with documented limitations.
+
+- **Pass for declared scope:** all applicable mandatory requirements pass, critical claims verified, no blocking defect.
+- **Requires correction:** demonstrated material defect prevents acceptance.
+- **Unverified:** necessary evidence is missing.
+- **Not applicable:** outside agreed scope, with justification.
+
+Do not count unverified as pass. An explicit data gap is acceptable only if the brief permits it. Customer preference is distinct from mathematical correctness.
+
+## 4. Separate evaluation targets
+
+Record methodology defects, observable execution, map acceptance, dashboard acceptance and comparative outcome separately. UBMF compliance is not an absolute criterion for a baseline without UBMF. A good result does not prove reliance on UBMF. Apply [dashboard acceptance](../dashboard-design/RUBRIC.md) separately. Preserve initial results and retest affected requirements after repair.
+
+## 5. Testing status
+
+The evaluation protocol remains under discussion in [DISCUSSION.md](../DISCUSSION.md). Relevant risk-focused tests include data feasibility, denominator changes, financial cohorts, duplicate joins, maturity, semantic deduplication and clarification. Catalog-wide coverage and universal reliability are unverified; this document does not certify successful tests. Do not initiate a new evaluation without authorization.

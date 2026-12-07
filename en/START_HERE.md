@@ -1,21 +1,24 @@
 # START HERE — UBMF
-Version 0.1, 2026-12-07. Objective: construct a metric map for any business, not a dashboard. The repository is the source of truth.
-## Agent workflow
-1. Read README, core/ONTOLOGY.md, generation/PROTOCOL.md and data-availability/POLICY.md.
-2. Select applicable methodologies using frameworks/INDEX.md; use metric-patterns/PATTERNS.md and metric-catalog/DOMAINS.md.
-3. Formalize the business, questions, metrics, graph, specifications (schemas/metric.schema.json), diagnostic paths and data validation.
-4. Check validation/RUBRIC.md and compare examples/B2B_EDTECH.md.
-5. For research tasks, read research/COVERAGE_AUDIT.md and CHECKPOINT.md. Resume from the outstanding item. Check primary sources, do not declare candidates verified prematurely, and do not confuse standards with the UBMF synthesis.
-6. Save substantive findings and limitations in Git; update CHECKPOINT.md after each batch. Do not judge completion by file count.
-## User requirements
-Cover all substantial established practices in product, marketing, commercial, financial and operational analytics. Provide detailed generation rules, formulas, interpretation, diagnostic paths, sources and limitations. In strict data mode, do not assume unlisted sources. Without that restriction, produce a conceptual map with assumptions marked explicitly.
 
-## Mandatory checkpoint protocol for all work
-- Before each task, read CHECKPOINT.md and record the objective, original request (or link to the saved brief), acceptance criteria, status and next step. Maintain a separate CHECKPOINT.md for each workstream, with a pointer and status in the top-level checkpoint.
-- After every substantive intermediate step (search, source verification, rejection, download, artifact creation/verification, error or change of decision), save the results in Git and update the checkpoint. Do not defer recording until the entire task is complete or until responding to the user.
-- Each checkpoint must include the date, completed work, verified and unverified facts, artifact links/paths, limitations, outstanding tasks and a concrete next action. Do not present intentions as completed work. If blocked, record the blocker and how to resume.
-- Before ending each work session, verify that changes are actually saved in the repository and another agent can continue without chat history. If saving is unavailable, tell the user explicitly.
-- For dashboard design on separate request: first the metric map, then dashboard-design/METHODS.md and RUBRIC.md.
-## Active workstream
-Read the top-level CHECKPOINT.md first. For research into the general metrics knowledge base: research/CHECKPOINT.md → frameworks/INDEX.md → frameworks/METRIC_DESIGN.md → research/COVERAGE_AUDIT.md. UBMF's primary objective is a metric map. Dashboard design remains a methodological module for designing and evaluating our own reports.
-Searching for and cataloging third-party benchmark dashboards was discontinued by the user's explicit decision on 2026-12-07. Do not resume this workstream without a new explicit request.
+**Candidate version: 0.2-integrated — 2026-12-08.**
+
+Use UBMF to answer the current customer's measurement questions. Scale the output to the task: a short calculation or routing question does not require a complete enterprise metric map. A dashboard is a separate, optional deliverable.
+
+## Ordinary analytical use
+
+1. Establish the decision, audience, mandatory questions, requested deliverables and constraints. Distinguish facts from assumptions.
+2. Read [the ontology](core/ONTOLOGY.md), [routing rules](routing/ROUTING.md), [generation protocol](generation/PROTOCOL.md), and [data policy](data-availability/POLICY.md). Record data mode as OPEN or STRICT, with AUDIT independently on or off.
+3. Use [Metric Design](frameworks/METRIC_DESIGN.md) and only the relevant shortlist from [the registry](frameworks/INDEX.md). Consult the selected entries and relevant source guidance, respecting verification limits. Add patterns and domain candidates where they answer an actual question.
+4. Produce the required definitions, calculations, relationships and gaps. Provide a concise routing rationale and requirement-to-metric trace; do not produce a transcript of internal reasoning.
+5. Check [metric-map acceptance](validation/RUBRIC.md). Every mandatory question needs a supported measure/answer or a clearly identified gap; an unpermitted gap leaves the task incomplete.
+6. If a dashboard was requested, use [Dashboard Methods](dashboard-design/METHODS.md) and [Dashboard Acceptance](dashboard-design/RUBRIC.md). Derive structure and interactions from the current task and verify the rendered result.
+
+No Git access, checkpoint file or repository modification is required to use the guide. Keep a short task record: brief, guide version, data, route, output, checks and unresolved issues. If required sources or files cannot be read, state the limitation; do not claim to have applied them.
+
+## Scope and precedence
+
+The current user brief determines scope and deliverables. Available evidence limits calculations and claims. Source-specific definitions must retain their meaning or be clearly labeled as adaptations. Registry entries and examples supply candidates, not mandatory KPI lists. Historical customer requirements are not requirements for a new customer. Apply [clarification and conflict rules](routing/ROUTING.md) rather than silently guessing. A conceptual map may identify unavailable measures. Only validated, supported measures enter the implementable subset; source-system names do not confirm fields or history.
+
+## Evaluation or repository maintenance
+
+For changes to UBMF itself, read [MAINTAINING.md](MAINTAINING.md). The evaluation design is still under discussion in [DISCUSSION.md](DISCUSSION.md); no new evaluation is authorized by ordinary use. Do not consult hidden test keys or historical test results during an assessed generation. The search for third-party benchmark dashboards remains closed unless explicitly reopened by the user.
