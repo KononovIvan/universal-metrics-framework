@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^I[0-9]+$"
+      },
+      "source_view": {
+        "type": "string",
+        "pattern": "^V[0-9]+$"
+      },
+      "target_views": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^V[0-9]+$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "trigger": {
+        "type": "string",
+        "minLength": 1
+      },
+      "scope": {
+        "type": "string",
+        "minLength": 1
+      },
+      "recalculation": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reset": {
+        "type": "string",
+        "minLength": 1
+      },
+      "missing_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "test": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "id",
+      "source_view",
+      "target_views",
+      "trigger",
+      "scope",
+      "recalculation",
+      "reset",
+      "missing_state",
+      "test"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 0
+}

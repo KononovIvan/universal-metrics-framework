@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "question_id": {
+        "type": "string",
+        "pattern": "^Q[0-9]+$"
+      },
+      "branch": {
+        "enum": [
+          "TARGET",
+          "OPERATIONAL"
+        ]
+      },
+      "view_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^V[0-9]+$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "gap": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "allowed": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "reason",
+              "allowed",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "required": [
+      "question_id",
+      "branch",
+      "view_ids",
+      "gap"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

@@ -4,6 +4,9 @@ import posixpath
 import re
 import shutil
 import sys
+import subprocess
+import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "en"
@@ -26,6 +29,7 @@ PAGES = {
     "dashboard-design/COMPOSITION.md": "Dashboard composition and interaction",
     "dashboard-design/METHODS.md": "Dashboard methods",
     "dashboard-design/RUBRIC.md": "Dashboard acceptance",
+    "validation/STRUCTURED_EXECUTION.md": "Structured execution and independent review",
     "validation/RUBRIC.md": "Metric-map acceptance",
     "examples/B2B_EDTECH.md": "Worked B2B EdTech example",
 }
@@ -104,7 +108,7 @@ def prepare():
         "UBMF is a methodology and routing guide for analytical agents. "
         "It translates customer tasks and available data into metric maps, definitions, "
         "diagnostic relationships and, when requested, dashboards.\n\n"
-        "**Status:** candidate 0.4-dashboard-methods; trial use, not a validated universal system.\n\n"
+        "**Status:** candidate 0.5-structured-execution; trial use, not a validated universal system.\n\n"
         "## Begin\n\n"
         "- [Start here](START_HERE.md) — operating instructions for an analytical task.\n"
         "- [Method routing](routing/ROUTING.md) — select and combine approaches.\n"
@@ -136,13 +140,15 @@ def export():
         "# Universal Business Metrics Framework (UBMF)\n\n"
         "> English analytical-agent guidance. Candidate version; not universally validated.\n\n"
         "Read Start here first. Follow the current task, the routing and data constraints. "
+        "For full metric maps and dashboards, read Structured Execution first, download the execution package and run every gate including fresh independent semantic reviews. Narrow tasks use LIGHTWEIGHT. " 
         "Read only applicable methodology modules, then validate the result. "
         "A dashboard is optional unless requested; for dashboards follow Dashboard Routing. These are plain-text Markdown representations "
         "with direct absolute links. Never invent factual data. TARGET prototypes use clearly labeled, coherent synthetic demonstrations when needed, unless prohibited; OPERATIONAL views use verified actual values only.\n\n"
         "## Documents\n\n" + "\n".join(links) + "\n"
         + f"- [Metric JSON schema]({BASE}markdown/{SCHEMA})\n"
+        + f"- [Execution package: schemas, validator, reviewer policy, renderer, structural test example]({BASE}execution.zip)\n"
     )
-    write(SITE, "llms.txt", llms)
+    # Package only release tooling and a deliberately synthetic structural fixture.\n    execution = ROOT / "execution"\n    assert (execution / "schemas/metric.schema.json").read_bytes() == (SOURCE / SCHEMA).read_bytes()\n    assert (ROOT / "ru" / SCHEMA).read_bytes() == (SOURCE / SCHEMA).read_bytes()\n    with tempfile.TemporaryDirectory() as tmp:\n        example = Path(tmp) / "example"\n        subprocess.run([sys.executable, str(execution / "tests/test_gates.py"), "--example", str(example)], check=True)\n        with zipfile.ZipFile(SITE / "execution.zip", "w", compression=zipfile.ZIP_DEFLATED) as z:\n            for p in sorted(execution.rglob("*")):\n                if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":\n                    z.write(p, p.relative_to(ROOT).as_posix())\n            for p in sorted(example.rglob("*")):\n                if p.is_file():\n                    z.write(p, (PurePosixPath("execution/examples/structural_fixture") / p.relative_to(example).as_posix()).as_posix())\n    write(SITE, "llms.txt", llms)
     write(SITE, ".nojekyll", "")
     for path in SITE.rglob("*"):
         if path.is_file() and any(part.lower() in {"ru", "research", "discussion.md", "discussion.txt", "checkpoint.md", "checkpoint.txt", "maintaining.md", "maintaining.txt"} for part in path.relative_to(SITE).parts):

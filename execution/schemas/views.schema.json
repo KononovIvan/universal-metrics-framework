@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^V[0-9]+$"
+      },
+      "question_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q[0-9]+$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "metric_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^M[0-9]+$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "task": {
+        "type": "string",
+        "minLength": 1
+      },
+      "encoding": {
+        "type": "string",
+        "minLength": 1
+      },
+      "why": {
+        "type": "string",
+        "minLength": 1
+      },
+      "fields": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      },
+      "grain": {
+        "type": "string",
+        "minLength": 1
+      },
+      "comparison": {
+        "type": "string",
+        "minLength": 1
+      },
+      "unit": {
+        "type": "string",
+        "minLength": 1
+      },
+      "aggregation": {
+        "type": "string",
+        "minLength": 1
+      },
+      "missing_state": {
+        "type": "string",
+        "minLength": 1
+      },
+      "alternatives_rejected": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "candidate": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "candidate",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 0
+      },
+      "data_label": {
+        "enum": [
+          "real",
+          "illustrative"
+        ]
+      },
+      "branch": {
+        "enum": [
+          "TARGET",
+          "OPERATIONAL"
+        ]
+      },
+      "supporting_purpose": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "id",
+      "question_ids",
+      "metric_ids",
+      "task",
+      "encoding",
+      "why",
+      "fields",
+      "grain",
+      "comparison",
+      "unit",
+      "aggregation",
+      "missing_state",
+      "alternatives_rejected",
+      "data_label",
+      "branch",
+      "supporting_purpose"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

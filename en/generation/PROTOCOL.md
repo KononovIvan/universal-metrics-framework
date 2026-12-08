@@ -1,23 +1,25 @@
 # Generation protocol
 
-**Candidate version: 0.4-dashboard-methods — 2026-12-08.**
+**Candidate version: 0.5-structured-execution — 2026-12-08.**
+
+For STRUCTURED, the [execution contract](../validation/STRUCTURED_EXECUTION.md) is mandatory: use the stage-specific schemas, seal each stage, obtain independent review at 3, 6, 10 (and dashboard 16), and revisit the owning stage on failure. The question registry is sealed before metric selection; question–metric links carry separate justifications. The execution contract owns file formats, gate commands and return actions. LIGHTWEIGHT follows this methodology proportionately without mandatory artifacts.
 
 Inputs: business description, decisions/questions, existing metrics, available data, OPEN or STRICT data mode, independent AUDIT switch, requested output and constraints.
 
 For a full metric-map task, outputs are a concise business profile and routing record, question register, metric definitions, relevant typed relationships, coverage/readiness matrix and required diagnostics. For a narrow question, provide only the relevant outputs.
 
-| Stage | Action | Completion evidence |
-|---|---|---|
-| 1. Frame | Identify audience, decision, payer/user/beneficiary, value exchange, entities, events and states. | Facts and assumptions are separated; mandatory questions and deliverables are explicit. |
-| 2. Characterize | Record business mechanics, relevant market sides, natural frequency and stage. Select map scope, data mode, dashboard intent and AUDIT independently using routing criteria. | Record relevant context, preliminary data prerequisites and branch rationale. |
-| 3. Define questions | Use [Metric Design](../frameworks/METRIC_DESIGN.md) to connect decisions to questions and observable signals. | Each required question has a clear intended quantity or a named ambiguity. Unknown goals remain hypotheses. |
-| 4. Route | Apply [Routing and Composition](../routing/ROUTING.md); consult the relevant registry shortlist. | Selected method roles, prerequisites, alternatives and important exclusions are briefly justified. |
-| 5. Specify | Apply suitable patterns to entities/processes; define required outcomes, diagnostics and guardrails. | Each included measure has a question, operational definition and appropriate source/derivation. Optional metrics have a stated purpose. |
-| 6. Reconcile | Deduplicate equivalent contracts; resolve or explicitly preserve conflicting definitions. In AUDIT, retain useful existing measures. | No material duplicate or unexplained replacement remains; differing populations/windows are not merged. |
-| 7. Relate | Add calculation, partition, hypothesis, evidence, diagnostic and other applicable edge types. | Exact relationships have compatible units/windows, justified additivity and no calculation cycles; hypotheses remain labeled. |
-| 8. Verify data | Check fields, keys, grain, time/history, duplicates, completeness, permissions and required freshness. | Calculable, conditional and unavailable measures are distinguished; no unsupported actual values are produced; demo fixtures do not change readiness. |
-| 9. Interpret | Explain comparisons, preferred direction or tradeoffs, limitations and necessary diagnostics. | Claims match evidence; plausible alternative explanations are not presented as proven causes. |
-| 10. Review | Apply [metric acceptance](../validation/RUBRIC.md) to required questions and material calculations. | Evidence and gaps support separate acceptance decisions; unresolved critical requirements prevent a pass. |
+| Stage | Action | Completion evidence | Gate (STRUCTURED) |
+|---|---|---|---|
+| 1. Frame | Identify audience, decision, payer/user/beneficiary, value exchange, entities, events and states. | Facts and assumptions are separated; mandatory questions and deliverables are explicit. | 1: validate |
+| 2. Characterize | Record business mechanics, relevant market sides, natural frequency and stage. Select map scope, data mode, dashboard intent and AUDIT independently using routing criteria. | Record relevant context, preliminary data prerequisites and branch rationale. | 2: validate |
+| 3. Define questions | Use [Metric Design](../frameworks/METRIC_DESIGN.md) to connect decisions to questions and observable signals. | Each required question has a clear intended quantity or a named ambiguity. Unknown goals remain hypotheses. | 3: validate + independent review |
+| 4. Route | Apply [Routing and Composition](../routing/ROUTING.md); consult the relevant registry shortlist. | Selected method roles, prerequisites, alternatives and important exclusions are briefly justified. | 4: validate |
+| 5. Specify | Apply suitable patterns to entities/processes; define required outcomes, diagnostics and guardrails. | Each included measure has a question, operational definition and appropriate source/derivation. Optional metrics have a stated purpose. | 5: validate |
+| 6. Reconcile | Deduplicate equivalent contracts; resolve or explicitly preserve conflicting definitions. In AUDIT, retain useful existing measures. | No material duplicate or unexplained replacement remains; differing populations/windows are not merged. | 6: validate + independent review |
+| 7. Relate | Add calculation, partition, hypothesis, evidence, diagnostic and other applicable edge types. | Exact relationships have compatible units/windows, justified additivity and no calculation cycles; hypotheses remain labeled. | 7: validate |
+| 8. Verify data | Check fields, keys, grain, time/history, duplicates, completeness, permissions and required freshness. | Calculable, conditional and unavailable measures are distinguished; no unsupported actual values are produced; demo fixtures do not change readiness. | 8: validate |
+| 9. Interpret | Explain comparisons, preferred direction or tradeoffs, limitations and necessary diagnostics. | Claims match evidence; plausible alternative explanations are not presented as proven causes. | 9: validate |
+| 10. Review | Apply [metric acceptance](../validation/RUBRIC.md) to required questions and material calculations. | Evidence and gaps support separate acceptance decisions; unresolved critical requirements prevent a pass. | 10: validate + independent review |
 
 Use [Data Policy](../data-availability/POLICY.md) throughout, not only at stage 8. When a material assumption changes, revisit affected earlier stages and dependent outputs as specified in the routing guide.
 

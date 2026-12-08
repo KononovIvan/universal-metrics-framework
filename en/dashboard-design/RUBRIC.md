@@ -2,6 +2,10 @@
 
 Candidate version 0.4-dashboard-methods, 2026-12-08. UBMF synthesis based on [METHODS.md](METHODS.md) and [Metric Design](../frameworks/METRIC_DESIGN.md). Practical acceptance, not a published standard. Requirement-level evidence replaces weighted scores.
 
+## Mandatory structured execution
+
+Use [Structured Execution](../validation/STRUCTURED_EXECUTION.md) for all dashboard deliverables. Its gates 11–16 implement this branch; record dashboard-plan, views, layout, interactions, view coverage and canonical visual data. Render map/dashboard from the same records. Structural gates verify references and generated-output integrity, not visual meaning; stage 16 requires a fresh independent reviewer with rendered states and necessary evidence. Do not treat an HTML file or a structural pass as design acceptance.
+
 ## 1. Applicability
 
 Record audience, decisions, deliverables, data mode, period, display constraints, mandatory questions and permitted gaps. Choose monitoring, analysis or reporting. An overview is mandatory only for rapid-status tasks; diagnostics only for agreed diagnostic needs. A narrow table may pass without drill-down or fixed KPI count. Historical requirements do not apply automatically.

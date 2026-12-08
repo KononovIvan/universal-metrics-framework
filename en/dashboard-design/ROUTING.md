@@ -2,6 +2,10 @@
 
 Candidate 0.4-dashboard-methods — 2026-12-08. Source-based integration; the routing procedure is UBMF's orchestration of existing methods, not a newly validated visualization theory.
 
+## Mandatory structured execution
+
+Use [Structured Execution](../validation/STRUCTURED_EXECUTION.md) for all dashboard deliverables. Its gates 11–16 implement this branch; record dashboard-plan, views, layout, interactions, view coverage and canonical visual data. Render map/dashboard from the same records. Structural gates verify references and generated-output integrity, not visual meaning; stage 16 requires a fresh independent reviewer with rendered states and necessary evidence. Do not treat an HTML file or a structural pass as design acceptance.
+
 ## Entry and exit
 
 Use only when a dashboard is requested. Begin with the reviewed metric map, mandatory question IDs, decision/audience, usage cadence, device/display, available dimensions, data mode and TARGET/OPERATIONAL/BOTH. Preserve the [data rules and design branch](METHODS.md). The dashboard route does not replace metric selection; if a visual needs an undefined metric or incompatible grain, return to the metric map and revalidate affected definitions.

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "stage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "event": {
+      "enum": [
+        "complete",
+        "revisit"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "previous": {
+      "type": "string",
+      "pattern": "^(|[a-f0-9]{64})$"
+    },
+    "validation": {
+      "enum": [
+        "pass",
+        "warning",
+        "revisit"
+      ]
+    }
+  },
+  "required": [
+    "stage",
+    "event",
+    "timestamp",
+    "note",
+    "snapshot",
+    "files",
+    "previous",
+    "validation"
+  ],
+  "additionalProperties": false
+}

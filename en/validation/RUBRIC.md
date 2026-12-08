@@ -2,6 +2,10 @@
 
 Candidate version 0.3-design-routing, 2026-12-08. Task-specific UBMF acceptance, not a certified standard. No weighted total or model vote substitutes for evidence.
 
+## STRUCTURED gates
+
+For full maps use [Structured Execution](STRUCTURED_EXECUTION.md). Structural checks enforce M1/M2/M6/M8 aspects (references, schema, coverage, exact duplicates, acyclic calculation links); they cannot verify question relevance, formula meaning, semantic duplication or factual validity. Independent reviews of questions at 3, each metric/question link at 6, and the complete map at 10 are mandatory. A missing or negative review blocks the gate. Separate automated evidence, independent critique and any actual-data or human validation.
+
 ## 1. Scope
 
 Record decision, mandatory questions, available data, permitted assumptions, alternatives and gaps before generation. Apply [data policy](../data-availability/POLICY.md): OPEN/STRICT and independent AUDIT. Evaluate the agreed task, not the number of metrics or methods.

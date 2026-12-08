@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "pattern": "^M[0-9]+$"
+      },
+      "target": {
+        "type": "string",
+        "pattern": "^M[0-9]+$"
+      },
+      "type": {
+        "enum": [
+          "calculation",
+          "partition",
+          "hypothesis",
+          "evidence",
+          "diagnostic",
+          "guardrail",
+          "slice",
+          "proxy"
+        ]
+      },
+      "rationale": {
+        "type": "string",
+        "minLength": 1
+      },
+      "conditions": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "source",
+      "target",
+      "type",
+      "rationale",
+      "conditions"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 0
+}

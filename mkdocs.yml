@@ -69,5 +69,6 @@ nav:
       - Design methods: dashboard-design/METHODS.md
       - Dashboard acceptance: dashboard-design/RUBRIC.md
   - Validation:
+      - Structured execution: validation/STRUCTURED_EXECUTION.md
       - Metric-map acceptance: validation/RUBRIC.md
       - Worked B2B EdTech example: examples/B2B_EDTECH.md

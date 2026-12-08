@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "question_id": {
+        "type": "string",
+        "pattern": "^Q[0-9]+$"
+      },
+      "metric_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^M[0-9]+$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "design_status": {
+        "enum": [
+          "covered",
+          "gap"
+        ]
+      },
+      "actual_status": {
+        "enum": [
+          "supported",
+          "conditional",
+          "unavailable",
+          "not_requested",
+          "unverified"
+        ]
+      },
+      "gap": {
+        "oneOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "allowed": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "reason",
+              "allowed",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "actual_evidence": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "question_id",
+      "metric_ids",
+      "design_status",
+      "actual_status",
+      "gap",
+      "actual_evidence"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^Q[0-9]+$"
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "decision_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^D[0-9]+$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "requirement_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^R[0-9]+$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "priority": {
+        "enum": [
+          "mandatory",
+          "optional"
+        ]
+      },
+      "source": {
+        "type": "string",
+        "minLength": 1
+      },
+      "rationale": {
+        "type": "string",
+        "minLength": 1
+      },
+      "parent_question_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^Q[0-9]+$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "expected_answer": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "id",
+      "text",
+      "decision_ids",
+      "requirement_ids",
+      "priority",
+      "source",
+      "rationale",
+      "parent_question_ids",
+      "expected_answer"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'en/**'
+      - 'ru/schemas/**'
+      - 'execution/**'
       - 'mkdocs.yml'
       - 'requirements-pages.txt'
       - 'tools/build_pages.py'
@@ -31,7 +33,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-pages.txt
       - name: Install documentation dependencies
-        run: python -m pip install -r requirements-pages.txt
+        run: python -m pip install -r requirements-pages.txt -r execution/requirements.txt
+      - name: Test structured execution gates and renderer
+        run: python execution/tests/test_gates.py
       - name: Prepare English public documentation
         run: python tools/build_pages.py prepare
       - name: Build site with strict link checks

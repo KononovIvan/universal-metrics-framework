@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.5-structured-execution"
+    },
+    "execution_mode": {
+      "const": "STRUCTURED"
+    },
+    "data_mode": {
+      "enum": [
+        "OPEN",
+        "STRICT",
+        "MIXED"
+      ]
+    },
+    "dashboard_intent": {
+      "enum": [
+        "NONE",
+        "TARGET",
+        "OPERATIONAL",
+        "BOTH"
+      ]
+    },
+    "audit": {
+      "type": "boolean"
+    },
+    "map_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brief_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "business_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^D[0-9]+$"
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "in_scope": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "audience",
+          "text",
+          "source",
+          "in_scope",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R[0-9]+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "source",
+          "required"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "data_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "mode_rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "version",
+    "execution_mode",
+    "data_mode",
+    "dashboard_intent",
+    "audit",
+    "map_scope",
+    "brief_sha256",
+    "business_profile",
+    "facts",
+    "assumptions",
+    "decisions",
+    "requirements",
+    "data_constraints",
+    "mode_rationale"
+  ],
+  "additionalProperties": false
+}

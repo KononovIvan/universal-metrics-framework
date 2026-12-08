@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "stage": {
+      "enum": [
+        3,
+        6,
+        10,
+        16
+      ]
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isolation": {
+      "enum": [
+        "fresh-context",
+        "unavailable"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "requirement",
+              "decision",
+              "question",
+              "metric",
+              "link",
+              "relation",
+              "view",
+              "section",
+              "interaction",
+              "overall"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "concern",
+              "reject",
+              "unverified"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "verdict",
+          "reason",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "requires-correction",
+        "unverified"
+      ]
+    }
+  },
+  "required": [
+    "stage",
+    "manifest_sha256",
+    "reviewer_id",
+    "isolation",
+    "items",
+    "verdict"
+  ],
+  "additionalProperties": false
+}
