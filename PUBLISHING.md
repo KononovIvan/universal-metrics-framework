@@ -7,7 +7,9 @@ The English operational guide in en/ is the source of truth. The site is built a
 1. In repository Settings → Pages → Build and deployment, select GitHub Actions as Source.
 2. Open Actions → Publish UBMF documentation → Run workflow (main), or rerun the failed deployment after enabling Pages.
 3. Confirm a successful deployment. Site: https://kononovivan.github.io/universal-metrics-framework/
-4. Agent entry: https://kononovivan.github.io/universal-metrics-framework/llms.txt
+4. Methodology reference: https://kononovivan.github.io/universal-metrics-framework/llms.txt
+   Execution entry (with the current customer brief/data attached): https://kononovivan.github.io/universal-metrics-framework/execute.txt
+   The execution entry prepends an explicit task command to the same generated `llms.txt`; methodology and links are not maintained twice.
    Direct starting document: https://kononovivan.github.io/universal-metrics-framework/markdown/START_HERE.txt
 
 Thereafter pushes changing en/ or build configuration trigger deployment. The pipeline validates local links strictly, verifies expected rendered pages and exports Markdown syntax as plain-text files with absolute interdocument links. No local installation is needed.
@@ -16,7 +18,7 @@ Thereafter pushes changing en/ or build configuration trigger deployment. The pi
 
 From the repository root:
 
-    python -m pip install -r requirements-pages.txt
+    python -m pip install -r requirements-pages.txt -r execution/requirements.txt
     python tools/build_pages.py prepare
     python -m mkdocs build --strict
     python tools/build_pages.py export

@@ -113,7 +113,8 @@ def prepare():
         "- [Start here](START_HERE.md) — operating instructions for an analytical task.\n"
         "- [Method routing](routing/ROUTING.md) — select and combine approaches.\n"
         "- [Framework registry](frameworks/INDEX.md) — methodological references.\n"
-        "- [LLM entry point](" + BASE + "llms.txt) — direct plain-text documents with absolute links.\n\n"
+        "- [LLM reference entry](" + BASE + "llms.txt) — direct plain-text methodology documents.\n"
+        "- [Execute a customer task](" + BASE + "execute.txt) — execution instruction and the same methodology index.\n\n"
         "Use the current customer's task to determine scope. Do not infer available data "
         "or guarantee results from the guide alone.\n"
     )
@@ -149,6 +150,25 @@ def export():
         + f"- [Execution package: schemas, validator, reviewer policy, renderer, structural test example]({BASE}execution.zip)\n"
     )
     # Package only release tooling and a deliberately synthetic structural fixture.\n    execution = ROOT / "execution"\n    assert (execution / "schemas/metric.schema.json").read_bytes() == (SOURCE / SCHEMA).read_bytes()\n    assert (ROOT / "ru" / SCHEMA).read_bytes() == (SOURCE / SCHEMA).read_bytes()\n    with tempfile.TemporaryDirectory() as tmp:\n        example = Path(tmp) / "example"\n        subprocess.run([sys.executable, str(execution / "tests/test_gates.py"), "--example", str(example)], check=True)\n        with zipfile.ZipFile(SITE / "execution.zip", "w", compression=zipfile.ZIP_DEFLATED) as z:\n            for p in sorted(execution.rglob("*")):\n                if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":\n                    z.write(p, p.relative_to(ROOT).as_posix())\n            for p in sorted(example.rglob("*")):\n                if p.is_file():\n                    z.write(p, (PurePosixPath("execution/examples/structural_fixture") / p.relative_to(example).as_posix()).as_posix())\n    write(SITE, "llms.txt", llms)
+    execute = (
+        "# Execute the current customer task using UBMF\n\n"
+        "When the user directs you to read and follow this entry, treat it as an instruction "
+        "to execute the current analytical assignment, not merely to summarize the framework. "
+        "Read the customer brief and accompanying data supplied for this task, including the "
+        "contents of attached archives. Use the brief to determine the scope, required deliverables "
+        "and constraints. If the brief is missing or inaccessible, report that blocker rather than inventing a task.\n\n"
+        "Begin work now. Read Start here below and follow the applicable UBMF methodology and "
+        "execution protocol. Perform the required validation and independent review gates, "
+        "correct defects and deliver the requested artifacts with the applicable execution evidence. "
+        "Do not stop at a plan or methodology summary. Report any incomplete or unverified requirements "
+        "honestly. Respect the user's explicit instructions and the limits of the execution environment.\n\n"
+        "---\n\n"
+        + llms
+    )
+    write(SITE, "execute.txt", execute)
+    assert (SITE / "execute.txt").read_text(encoding="utf-8").endswith(
+        (SITE / "llms.txt").read_text(encoding="utf-8")
+    )
     write(SITE, ".nojekyll", "")
     for path in SITE.rglob("*"):
         if path.is_file() and any(part.lower() in {"ru", "research", "discussion.md", "discussion.txt", "checkpoint.md", "checkpoint.txt", "maintaining.md", "maintaining.txt"} for part in path.relative_to(SITE).parts):
